@@ -83,6 +83,17 @@ KernelGen 2.0 transforms Triton kernel development from a fixed pipeline into a 
 
 ---
 
+## Citation
+
+If you find our work useful, please consider citing our project:
+
+@misc{kernelgen2026,
+    title={FlagOS/KernelGen: Next-Generation AI-Assisted Kernel Engineering for Multi-Chip Systems.},
+    url={https://github.com/flagos-ai/KernelGen},
+    journal={GitHub},
+    author={The FlagOS contributors},
+    year={2026}
+}
 
 If you have any suggestion/issue, welcome to record in issues of this repo.
 
