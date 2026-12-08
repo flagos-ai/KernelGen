@@ -57,7 +57,7 @@ This is a **unified entry point** that bundles generation and optimization sub-s
 | `kernelgen-generate-for-flaggems.md` | Specialized generation for **FlagGems** repositories |
 | `kernelgen-generate-for-vllm.md` | Specialized generation for **vLLM** repositories |
 | **Optimization** | |
-| `kernelgen-optimize.md` | Optimize existing Triton kernels via MCP iterative optimization (general purpose) |
+| `kernelgen-optimize.md` | Optimize existing Triton kernels with a verified local loop; the MCP server is an **optional** candidate provider (`--proposer=auto|mcp|local`; AMD runs with `local` because the server has no AMD backend) |
 | `kernelgen-optimize-for-flaggems.md` | Optimize Triton operators and integrate into **FlagGems** (3 modes: built-in/external/experimental) |
 | `kernelgen-optimize-for-vllm.md` | Optimize Triton operators and integrate into **vLLM** (with CustomOp registration) |
 | **Platform Specialization** | |
@@ -65,6 +65,9 @@ This is a **unified entry point** that bundles generation and optimization sub-s
 | `kernelgen-specialize-for-flaggems.md` | Platform specialization + **FlagGems** integration (4 modes: vendor-ops/vendor-fused/override-builtin/experimental) |
 | **Feedback** | |
 | `kernelgen-submit-feedback.md` | Submit bug reports and feedback via GitHub or email |
+| **Platform knowledge** | |
+| `references/gfx1201/` | AMD Radeon AI PRO R9700 (gfx1201) knowledge base: hardware / Triton rules, benchmark protocol, diagnosis protocol, measured warm-start table. Read by `kernelgen-optimize.md` when PHASE 0 detects `amd-gfx1201` |
+| `scripts/` | Helper scripts used by `kernelgen-optimize.md` on AMD: `amd_bench.py` (benchmark harness), `amd_pick_gpu.py` (idle-GPU picker), `amd_run_on_idle.sh` (runner with per-card lock) |
 
 All sub-skill files are located in the **same directory** as this `SKILL.md` file.
 
@@ -150,13 +153,24 @@ Then use the Read tool to read the matched path.
 4. **Do not mix sub-skills.** Once you dispatch to a sub-skill, follow it to completion.
 5. If the user explicitly requests a specific sub-skill (e.g., "use the FlagGems version"),
    honor that request regardless of auto-detection results.
-6. **CRITICAL — MCP is mandatory**: ALL operator code generation MUST go through the
-   `mcp__kernelgen-mcp__generate_kernel` MCP tool. Optimization uses
-   `mcp__kernelgen-mcp__optimize_kernel`, and platform specialization uses
-   `mcp__kernelgen-mcp__specialize_kernel`. NEVER generate Triton kernels, PyTorch
-   wrappers, or operator implementations yourself. If MCP is not configured, not reachable,
-   or fails after all retries, STOP and report the issue — do NOT fall back to writing code
-   manually.
+6. **CRITICAL — MCP is mandatory for generation and specialization; optional for optimization**:
+   - ALL operator code **generation** MUST go through the `mcp__kernelgen-mcp__generate_kernel`
+     MCP tool, and platform **specialization** through `mcp__kernelgen-mcp__specialize_kernel`.
+     NEVER generate Triton kernels, PyTorch wrappers, or operator implementations yourself for
+     these two request types. If MCP is not configured, not reachable, or fails after all
+     retries, STOP and report the issue — do NOT fall back to writing code manually.
+   - **Optimization** via the general `kernelgen-optimize.md` uses `mcp__kernelgen-mcp__optimize_kernel`
+     only as one of two interchangeable
+     candidate providers (`--proposer=auto|mcp|local`). The verified loop (tests, benchmark,
+     diagnosis, rollback, report) always runs locally, and every candidate, whoever proposed it,
+     must pass the same correctness oracle and benchmark. `local` (the agent proposes the
+     change following Step 3.5L of `kernelgen-optimize.md`) is the default on platforms the
+     MCP server has no backend for (AMD: `device="amd"` is rejected) and whenever the MCP
+     server is not configured or unreachable; do NOT stop in those cases. Only an explicit
+     `--proposer=mcp` makes an unavailable MCP a hard failure. (`kernelgen-optimize-for-flaggems.md`
+     and `kernelgen-optimize-for-vllm.md` have not been changed: they still call MCP in their loop.)
+
+---
 
 ### Phase 3: Feedback Handling
 

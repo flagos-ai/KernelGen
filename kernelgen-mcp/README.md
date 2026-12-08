@@ -17,7 +17,7 @@ This unified skill bundles **nine sub-skills** into one package, so users only n
 | **kernelgen-generate** | Generate GPU kernels for any Python/Triton repository |
 | **kernelgen-generate-for-flaggems** | Specialized for FlagGems (`pointwise_dynamic`, `_FULL_CONFIG`, categorized tests) |
 | **kernelgen-generate-for-vllm** | Specialized for vLLM (SPDX headers, `init_logger`, `@triton.autotune`, custom op registration) |
-| **kernelgen-optimize** | General-purpose Triton kernel optimization via MCP iterative loop |
+| **kernelgen-optimize** | General-purpose Triton kernel optimization: a verified local loop (tests, benchmark, diagnosis, rollback) in which candidates come from the MCP `optimize_kernel` tool or, on platforms the service has no backend for (AMD gfx1201 today), from a local proposer |
 | **kernelgen-optimize-for-flaggems** | FlagGems-specific optimization (3 modes: built-in/external/experimental operators) |
 | **kernelgen-optimize-for-vllm** | vLLM-specific optimization with CustomOp registration and integration |
 | **kernelgen-specialize** | Platform specialization for Triton operators (e.g., GPU to Ascend NPU migration) |
@@ -96,6 +96,8 @@ skills/kernelgen-flagos/
 ├── kernelgen-specialize.md               # Platform specialization sub-skill
 ├── kernelgen-specialize-for-flaggems.md  # FlagGems-specific specialization sub-skill
 ├── kernelgen-submit-feedback.md          # Feedback submission sub-skill
+├── references/gfx1201/                   # AMD gfx1201 knowledge read by kernelgen-optimize (rules, protocols, warm-start table)
+├── scripts/                              # AMD helper scripts used by kernelgen-optimize (benchmark harness, idle-GPU picker, runner)
 ├── LICENSE.txt                           # Apache 2.0 license
 ├── README.md                             # This document (English)
 └── README_zh.md                          # Chinese version
@@ -127,7 +129,7 @@ Feedback submission workflow. Collects bug reports with auto-detected environmen
 
 ### `kernelgen-optimize.md`
 
-General-purpose Triton kernel optimization via MCP iterative loop. Analyzes existing kernels, identifies bottlenecks, and applies optimizations through multiple rounds until the target speedup is reached.
+General-purpose Triton kernel optimization. Analyzes existing kernels, identifies bottlenecks, and applies optimizations through multiple rounds until the target speedup is reached. The loop always runs locally; candidates come from the MCP `optimize_kernel` tool (`--proposer=mcp`) or from a local proposer (`--proposer=local`, default on AMD where the service has no backend). On AMD gfx1201 it reads `references/gfx1201/` (hardware and Triton rules, benchmark and diagnostic protocols, measured warm-start table) and uses the helper scripts in `scripts/`; evidence and runnable examples are in `optimization_analysis/amd_gfx1201/` of the KernelGen repository (not installed with the skill).
 
 ### `kernelgen-optimize-for-flaggems.md`
 
