@@ -31,7 +31,7 @@
 | **kernelgen-generate** | 为任意 Python/Triton 仓库生成 GPU 算子 |
 | **kernelgen-generate-for-flaggems** | FlagGems 专用（`pointwise_dynamic`、`_FULL_CONFIG`、分类测试） |
 | **kernelgen-generate-for-vllm** | vLLM 专用（SPDX 头、`init_logger`、`@triton.autotune`、自定义算子注册） |
-| **kernelgen-optimize** | 通用 Triton 内核优化，通过 MCP 迭代循环进行多轮优化 |
+| **kernelgen-optimize** | 通用 Triton 内核优化：在本地运行带验证的循环（测试、基准、诊断、回滚），候选代码来自 MCP 的 `optimize_kernel` 工具，或在服务端没有对应后端的平台（目前是 AMD gfx1201）由本地提议产生 |
 | **kernelgen-optimize-for-flaggems** | FlagGems 专用优化（3 种模式：内置/外部/实验性算子） |
 | **kernelgen-optimize-for-vllm** | vLLM 专用优化，含 CustomOp 注册和集成 |
 | **kernelgen-specialize** | 平台特化，将 Triton 算子迁移到目标平台（如 GPU → 昇腾 NPU） |
@@ -110,6 +110,8 @@ skills/kernelgen-flagos/
 ├── kernelgen-specialize.md               # 平台特化子技能
 ├── kernelgen-specialize-for-flaggems.md  # FlagGems 专用特化子技能
 ├── kernelgen-submit-feedback.md          # 反馈提交子技能
+├── references/gfx1201/                   # kernelgen-optimize 读取的 AMD gfx1201 知识（规则、协议、warm-start 表）
+├── scripts/                              # kernelgen-optimize 使用的 AMD 辅助脚本（基准工具、空闲 GPU 选择、运行器）
 ├── LICENSE.txt                           # Apache 2.0 许可证
 ├── README.md                             # 英文文档
 └── README_zh.md                          # 本文档（中文版）

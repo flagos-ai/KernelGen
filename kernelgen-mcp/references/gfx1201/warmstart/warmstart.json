@@ -1,0 +1,5808 @@
+{
+ "arch": "gfx1201",
+ "device": "AMD Radeon AI PRO R9700",
+ "source": "amd_radeon_kernels/profiles/gfx1201",
+ "source_commit": "eb4f8cc3d",
+ "ops": {
+  "add_rms_norm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=1 ctx=1024 / T=1 hidden=4096",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00287,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00287,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.0236,
+     "best_over_reference": 0.122
+    },
+    {
+     "shape": [
+      8,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=8 ctx=1024 / T=8 hidden=4096",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00294,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00294,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02681,
+     "best_over_reference": 0.11
+    },
+    {
+     "shape": [
+      64,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=64 ctx=1024 / T=64 hidden=4096",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00368,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00368,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.06526,
+     "best_over_reference": 0.056
+    },
+    {
+     "shape": [
+      2048,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | prefill 2048 / T=2048 hidden=4096",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.11842,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.11842,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.44792,
+     "best_over_reference": 0.264
+    },
+    {
+     "shape": [
+      8192,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | prefill 8192 / T=8192 hidden=4096",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.50498,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.50498,
+     "triton_over_best": 1.0,
+     "reference_ms": 3.04101,
+     "best_over_reference": 0.166
+    },
+    {
+     "shape": [
+      1,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 hidden=2048",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00265,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00265,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.0236,
+     "best_over_reference": 0.112
+    },
+    {
+     "shape": [
+      8,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 hidden=2048",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00269,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00269,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02473,
+     "best_over_reference": 0.109
+    },
+    {
+     "shape": [
+      64,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 hidden=2048",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00303,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00303,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02916,
+     "best_over_reference": 0.104
+    },
+    {
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 hidden=2048",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.05796,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.05796,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.19344,
+     "best_over_reference": 0.3
+    },
+    {
+     "shape": [
+      8192,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 hidden=2048",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.24236,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.24236,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.50591,
+     "best_over_reference": 0.161
+    },
+    {
+     "shape": [
+      1,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=1 ctx=1024 / T=1 hidden=8192",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00362,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00362,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02403,
+     "best_over_reference": 0.151
+    },
+    {
+     "shape": [
+      8,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=8 ctx=1024 / T=8 hidden=8192",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00374,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00374,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02622,
+     "best_over_reference": 0.143
+    },
+    {
+     "shape": [
+      64,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=64 ctx=1024 / T=64 hidden=8192",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.01364,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.01364,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.07956,
+     "best_over_reference": 0.171
+    },
+    {
+     "shape": [
+      2048,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | prefill 2048 / T=2048 hidden=8192",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.23614,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.23614,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.50433,
+     "best_over_reference": 0.157
+    },
+    {
+     "shape": [
+      8192,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | prefill 8192 / T=8192 hidden=8192",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 1.06368,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 1.06368,
+     "triton_over_best": 1.0,
+     "reference_ms": 6.04143,
+     "best_over_reference": 0.176
+    },
+    {
+     "shape": [
+      1,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 hidden=2880",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00286,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00286,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02712,
+     "best_over_reference": 0.105
+    },
+    {
+     "shape": [
+      8,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 hidden=2880",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.00289,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.00289,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02712,
+     "best_over_reference": 0.107
+    },
+    {
+     "shape": [
+      64,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 hidden=2880",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.0034,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.0034,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.03214,
+     "best_over_reference": 0.106
+    },
+    {
+     "shape": [
+      2048,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / T=2048 hidden=2880",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.0822,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.0822,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.27528,
+     "best_over_reference": 0.299
+    },
+    {
+     "shape": [
+      8192,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / T=8192 hidden=2880",
+     "best_impl": "triton/triton/add_rms_norm/fused",
+     "best_ms": 0.35438,
+     "chosen_impl": "triton/triton/add_rms_norm/fused",
+     "triton_impl": "triton/triton/add_rms_norm/fused",
+     "triton_ms": 0.35438,
+     "triton_over_best": 1.0,
+     "reference_ms": 2.13811,
+     "best_over_reference": 0.166
+    }
+   ]
+  },
+  "attention": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      512,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 512 / S=512 Hq=32 Hkv=4 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 0.05344,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 0.12458,
+     "best_over_reference": 0.429
+    },
+    {
+     "shape": [
+      2048,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 2048 / S=2048 Hq=32 Hkv=4 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 0.4248,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 0.92617,
+     "best_over_reference": 0.459
+    },
+    {
+     "shape": [
+      8192,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 8192 / S=8192 Hq=32 Hkv=4 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 6.05985,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 12.64295,
+     "best_over_reference": 0.479
+    },
+    {
+     "shape": [
+      16384,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 16384 / S=16384 Hq=32 Hkv=4 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 23.89213,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 65.26856,
+     "best_over_reference": 0.366
+    },
+    {
+     "shape": [
+      2048,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / S=2048 Hq=32 Hkv=8 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 0.43464,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 0.93249,
+     "best_over_reference": 0.466
+    },
+    {
+     "shape": [
+      8192,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / S=8192 Hq=32 Hkv=8 D=128 causal",
+     "best_impl": "hip/native/flash_prefill/wmma_bm128",
+     "best_ms": 6.09177,
+     "chosen_impl": "hip/native/flash_prefill/wmma_bm128",
+     "reference_ms": 12.62679,
+     "best_over_reference": 0.482
+    }
+   ]
+  },
+  "causal_conv1d": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      512,
+      8192,
+      4
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 512 / T=512 C=8192 K=4 silu",
+     "best_impl": "hip/native/causal_conv1d/slide_win",
+     "best_ms": 0.04796,
+     "chosen_impl": "hip/native/causal_conv1d/slide_win",
+     "triton_impl": "triton/triton/causal_conv1d/depthwise",
+     "triton_ms": 0.08084,
+     "triton_over_best": 1.686,
+     "reference_ms": 0.4272,
+     "best_over_reference": 0.112
+    },
+    {
+     "shape": [
+      2048,
+      8192,
+      4
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 C=8192 K=4 silu",
+     "best_impl": "hip/native/causal_conv1d/slide_win",
+     "best_ms": 0.14884,
+     "chosen_impl": "hip/native/causal_conv1d/slide_win",
+     "triton_impl": "triton/triton/causal_conv1d/depthwise",
+     "triton_ms": 0.4035,
+     "triton_over_best": 2.711
+    },
+    {
+     "shape": [
+      8192,
+      8192,
+      4
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 C=8192 K=4 silu",
+     "best_impl": "hip/native/causal_conv1d/slide_win",
+     "best_ms": 0.5836,
+     "chosen_impl": "hip/native/causal_conv1d/slide_win",
+     "triton_impl": "triton/triton/causal_conv1d/depthwise",
+     "triton_ms": 2.13452,
+     "triton_over_best": 3.658
+    },
+    {
+     "shape": [
+      16384,
+      8192,
+      4
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 16384 / T=16384 C=8192 K=4 silu",
+     "best_impl": "hip/native/causal_conv1d/slide_win",
+     "best_ms": 1.14535,
+     "chosen_impl": "hip/native/causal_conv1d/slide_win",
+     "triton_impl": "triton/triton/causal_conv1d/depthwise",
+     "triton_ms": 4.7064,
+     "triton_over_best": 4.109
+    },
+    {
+     "shape": [
+      8192,
+      10240,
+      4
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | prefill 8192 / T=8192 C=10240 K=4 silu",
+     "best_impl": "hip/native/causal_conv1d/slide_win",
+     "best_ms": 0.74007,
+     "chosen_impl": "hip/native/causal_conv1d/slide_win",
+     "triton_impl": "triton/triton/causal_conv1d/depthwise",
+     "triton_ms": 1.29183,
+     "triton_over_best": 1.746
+    }
+   ]
+  },
+  "fused_moe": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 E=256 I=512 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 0.1454,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 0.15856,
+     "triton_over_best": 1.091
+    },
+    {
+     "shape": [
+      1,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 E=256 I=512 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 0.09424,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      8,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 E=256 I=512 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 0.71297,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 0.72545,
+     "triton_over_best": 1.018
+    },
+    {
+     "shape": [
+      8,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 E=256 I=512 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 0.38392,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 E=256 I=512 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 2.59183,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 4.49177,
+     "triton_over_best": 1.733
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 E=256 I=512 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 1.34385,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 E=256 I=512 H=2048 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 1.38107,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 E=256 I=512 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 4.50737,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 19.57398,
+     "triton_over_best": 4.343
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 E=256 I=512 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 2.41492,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 E=256 I=512 H=2048 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 2.35212,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    },
+    {
+     "shape": [
+      1,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 E=128 I=768 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 0.18668,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 0.19946,
+     "triton_over_best": 1.068
+    },
+    {
+     "shape": [
+      1,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 E=128 I=768 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 0.12218,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      8,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 E=128 I=768 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 0.98077,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 0.99289,
+     "triton_over_best": 1.012
+    },
+    {
+     "shape": [
+      8,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 E=128 I=768 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 0.51439,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 E=128 I=768 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 2.24024,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 3.87718,
+     "triton_over_best": 1.731
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 E=128 I=768 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 1.17039,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 E=128 I=768 H=2048 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 1.22141,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 E=128 I=768 H=2048 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 3.46886,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 20.68203,
+     "triton_over_best": 5.962
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 E=128 I=768 H=2048 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 2.40921,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      2048,
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 E=128 I=768 H=2048 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 1.9355,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    },
+    {
+     "shape": [
+      1,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / T=1 E=16(of 256) I=2048 H=7168 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 1.33673,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 1.34873,
+     "triton_over_best": 1.009
+    },
+    {
+     "shape": [
+      1,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / T=1 E=16(of 256) I=2048 H=7168 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 0.69187,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      8,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / T=8 E=16(of 256) I=2048 H=7168 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 2.68495,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 2.69999,
+     "triton_over_best": 1.006
+    },
+    {
+     "shape": [
+      8,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / T=8 E=16(of 256) I=2048 H=7168 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8",
+     "best_ms": 1.34833,
+     "chosen_impl": "hip/native/decode_gemv_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / T=64 E=16(of 256) I=2048 H=7168 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 3.56356,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 3.98292,
+     "triton_over_best": 1.118
+    },
+    {
+     "shape": [
+      64,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / T=64 E=16(of 256) I=2048 H=7168 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 1.5816,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      64,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / T=64 E=16(of 256) I=2048 H=7168 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 1.7672,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "bf16",
+     "label": "DeepSeek-V3 | prefill 2048 / T=2048 E=16(of 256) I=2048 H=7168 k=8 bf16",
+     "best_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "best_ms": 16.86774,
+     "chosen_impl": "hip/native/prefill_ffn/gate_up_silu_down_reduce",
+     "triton_impl": "triton/triton/grouped_gemv/bn64_bk64",
+     "triton_ms": 78.25909,
+     "triton_over_best": 4.64
+    },
+    {
+     "shape": [
+      2048,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8",
+     "label": "DeepSeek-V3 | prefill 2048 / T=2048 E=16(of 256) I=2048 H=7168 k=8 fp8_block W8A16",
+     "best_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8",
+     "best_ms": 16.75724,
+     "chosen_impl": "hip/native/prefill_ffn_fp8/w8a16_blockfp8"
+    },
+    {
+     "shape": [
+      2048,
+      7168,
+      16
+     ],
+     "dtype": "bfloat16",
+     "quantization": "w8a8",
+     "label": "DeepSeek-V3 | prefill 2048 / T=2048 E=16(of 256) I=2048 H=7168 k=8 fp8 W8A8",
+     "best_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma",
+     "best_ms": 10.56909,
+     "chosen_impl": "hip/native/prefill_ffn_w8a8/fp8_wmma"
+    }
+   ]
+  },
+  "fused_moe_gemm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      256,
+      1024,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 E=256 N=1024 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 0.0758,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      8,
+      256,
+      1024,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 E=256 N=1024 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 0.46489,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      64,
+      256,
+      1024,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 E=256 N=1024 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 2.39271,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      1,
+      128,
+      1536,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 E=128 N=1536 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 0.10544,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      8,
+      128,
+      1536,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 E=128 N=1536 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 0.59839,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      64,
+      128,
+      1536,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 E=128 N=1536 K=2048 k=8",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 1.95801,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      1,
+      32,
+      5760,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 E=32 N=5760 K=2880 k=4",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 0.2594,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      8,
+      32,
+      5760,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 E=32 N=5760 K=2880 k=4",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 1.35334,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    },
+    {
+     "shape": [
+      64,
+      32,
+      5760,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 E=32 N=5760 K=2880 k=4",
+     "best_impl": "hip/native/fused_moe_gemm/warp_nrow_b128",
+     "best_ms": 2.65652,
+     "chosen_impl": "hip/native/fused_moe_gemm/warp_nrow_b128"
+    }
+   ]
+  },
+  "gated_delta_rule": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      512,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 512 / prefill S=512 H=32 Hqk=16 dk=128",
+     "best_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1",
+     "best_ms": 0.1166,
+     "chosen_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1"
+    },
+    {
+     "shape": [
+      2048,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / prefill S=2048 H=32 Hqk=16 dk=128",
+     "best_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1",
+     "best_ms": 0.436,
+     "chosen_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1"
+    },
+    {
+     "shape": [
+      8192,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / prefill S=8192 H=32 Hqk=16 dk=128",
+     "best_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1",
+     "best_ms": 1.63445,
+     "chosen_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1"
+    },
+    {
+     "shape": [
+      16384,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 16384 / prefill S=16384 H=32 Hqk=16 dk=128",
+     "best_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1",
+     "best_ms": 3.23087,
+     "chosen_impl": "hip/native/gdn_fused/bk128_bv64_t256_s1"
+    },
+    {
+     "shape": [
+      1,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / decode B=1 H=32 dk=128 state bf16",
+     "best_impl": "triton/triton/gated_delta_rule/auto",
+     "best_ms": 0.00415,
+     "chosen_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.00415,
+     "triton_over_best": 1.0
+    },
+    {
+     "shape": [
+      8,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / decode B=8 H=32 dk=128 state bf16",
+     "best_impl": "hip/native/gdn_decode/gfx12",
+     "best_ms": 0.0307,
+     "chosen_impl": "hip/native/gdn_decode/gfx12",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.04284,
+     "triton_over_best": 1.395
+    },
+    {
+     "shape": [
+      32,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=32 ctx=1024 / decode B=32 H=32 dk=128 state bf16",
+     "best_impl": "hip/native/gdn_decode/gfx12",
+     "best_ms": 0.10444,
+     "chosen_impl": "hip/native/gdn_decode/gfx12",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.10482,
+     "triton_over_best": 1.004
+    },
+    {
+     "shape": [
+      64,
+      32,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / decode B=64 H=32 dk=128 state bf16",
+     "best_impl": "hip/native/gdn_decode/gfx12",
+     "best_ms": 0.21729,
+     "chosen_impl": "hip/native/gdn_decode/gfx12",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.21785,
+     "triton_over_best": 1.003
+    },
+    {
+     "shape": [
+      2048,
+      48,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | prefill 2048 / prefill S=2048 H=48 Hqk=16 dk=128",
+     "best_impl": "hip/native/gdn_fused/bk128_bv32_t256_s1",
+     "best_ms": 0.68637,
+     "chosen_impl": "hip/native/gdn_fused/bk128_bv32_t256_s1"
+    },
+    {
+     "shape": [
+      1,
+      48,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | decode bs=1 ctx=1024 / decode B=1 H=48 dk=128 state bf16",
+     "best_impl": "triton/triton/gated_delta_rule/auto",
+     "best_ms": 0.00437,
+     "chosen_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.00437,
+     "triton_over_best": 1.0
+    },
+    {
+     "shape": [
+      32,
+      48,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | decode bs=32 ctx=1024 / decode B=32 H=48 dk=128 state bf16",
+     "best_impl": "hip/native/gdn_decode/gfx12",
+     "best_ms": 0.16208,
+     "chosen_impl": "hip/native/gdn_decode/gfx12",
+     "triton_impl": "triton/triton/gated_delta_rule/auto",
+     "triton_ms": 0.16368,
+     "triton_over_best": 1.01
+    }
+   ]
+  },
+  "gated_rms_norm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / rows=32 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.00234,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00234,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02792,
+     "best_over_reference": 0.084
+    },
+    {
+     "shape": [
+      256,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / rows=256 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.00245,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00245,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02896,
+     "best_over_reference": 0.085
+    },
+    {
+     "shape": [
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / rows=2048 D=128 silu",
+     "best_impl": "hip/native/gated_rms_norm/warp_row",
+     "best_ms": 0.00435,
+     "chosen_impl": "hip/native/gated_rms_norm/warp_row",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00482,
+     "triton_over_best": 1.108,
+     "reference_ms": 0.09857,
+     "best_over_reference": 0.044
+    },
+    {
+     "shape": [
+      65536,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / rows=65536 D=128 silu",
+     "best_impl": "hip/native/gated_rms_norm/warp_row",
+     "best_ms": 0.10264,
+     "chosen_impl": "hip/native/gated_rms_norm/warp_row",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.10416,
+     "triton_over_best": 1.015,
+     "reference_ms": 0.76644,
+     "best_over_reference": 0.134
+    },
+    {
+     "shape": [
+      262144,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / rows=262144 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.39478,
+     "chosen_impl": "hip/native/gated_rms_norm/warp_row",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.39478,
+     "triton_over_best": 1.0
+    },
+    {
+     "shape": [
+      48,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | decode bs=1 ctx=1024 / rows=48 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.00231,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00231,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02783,
+     "best_over_reference": 0.083
+    },
+    {
+     "shape": [
+      384,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | decode bs=8 ctx=1024 / rows=384 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.00255,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00255,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02986,
+     "best_over_reference": 0.085
+    },
+    {
+     "shape": [
+      3072,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | decode bs=64 ctx=1024 / rows=3072 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.00606,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.00606,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.04649,
+     "best_over_reference": 0.13
+    },
+    {
+     "shape": [
+      98304,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | prefill 2048 / rows=98304 D=128 silu",
+     "best_impl": "hip/native/gated_rms_norm/warp_row",
+     "best_ms": 0.15158,
+     "chosen_impl": "hip/native/gated_rms_norm/warp_row",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.1524,
+     "triton_over_best": 1.005,
+     "reference_ms": 1.58815,
+     "best_over_reference": 0.095
+    },
+    {
+     "shape": [
+      393216,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.6-27B | prefill 8192 / rows=393216 D=128 silu",
+     "best_impl": "triton/triton/gated_rms_norm/fused",
+     "best_ms": 0.59368,
+     "chosen_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_impl": "triton/triton/gated_rms_norm/fused",
+     "triton_ms": 0.59368,
+     "triton_over_best": 1.0
+    }
+   ]
+  },
+  "gemm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / qkv M=1 N=6144 K=4096",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 0.09748,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.09904,
+     "triton_over_best": 1.016,
+     "reference_ms": 0.1018,
+     "best_over_reference": 0.958
+    },
+    {
+     "shape": [
+      1,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / mlp_up M=1 N=28672 K=4096",
+     "best_impl": "triton/triton/tiled/auto",
+     "best_ms": 0.43088,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.43088,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.43592,
+     "best_over_reference": 0.988
+    },
+    {
+     "shape": [
+      1,
+      4096,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / mlp_down M=1 N=4096 K=14336",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 0.21764,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.26704,
+     "triton_over_best": 1.227,
+     "reference_ms": 0.24452,
+     "best_over_reference": 0.89
+    },
+    {
+     "shape": [
+      8,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / qkv M=8 N=6144 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.0984,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.099,
+     "triton_over_best": 1.006,
+     "reference_ms": 0.1018,
+     "best_over_reference": 0.967
+    },
+    {
+     "shape": [
+      8,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / mlp_up M=8 N=28672 K=4096",
+     "best_impl": "triton/triton/tiled/auto",
+     "best_ms": 0.4314,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.4314,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.4362,
+     "best_over_reference": 0.989
+    },
+    {
+     "shape": [
+      8,
+      4096,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / mlp_down M=8 N=4096 K=14336",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.22042,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.26794,
+     "triton_over_best": 1.216,
+     "reference_ms": 0.24546,
+     "best_over_reference": 0.898
+    },
+    {
+     "shape": [
+      64,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / qkv M=64 N=6144 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.10048,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.10958,
+     "triton_over_best": 1.091,
+     "reference_ms": 0.10344,
+     "best_over_reference": 0.971
+    },
+    {
+     "shape": [
+      64,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / mlp_up M=64 N=28672 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.44054,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.46268,
+     "triton_over_best": 1.05,
+     "reference_ms": 0.44916,
+     "best_over_reference": 0.981
+    },
+    {
+     "shape": [
+      64,
+      4096,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / mlp_down M=64 N=4096 K=14336",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.22412,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.34496,
+     "triton_over_best": 1.539,
+     "reference_ms": 0.25098,
+     "best_over_reference": 0.893
+    },
+    {
+     "shape": [
+      2048,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / qkv M=2048 N=6144 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.69957,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.98251,
+     "triton_over_best": 1.404,
+     "reference_ms": 0.91801,
+     "best_over_reference": 0.762
+    },
+    {
+     "shape": [
+      2048,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / mlp_up M=2048 N=28672 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 3.42937,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 4.51256,
+     "triton_over_best": 1.316,
+     "reference_ms": 3.89904,
+     "best_over_reference": 0.88
+    },
+    {
+     "shape": [
+      2048,
+      4096,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / mlp_down M=2048 N=4096 K=14336",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 1.69022,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 2.30704,
+     "triton_over_best": 1.365
+    },
+    {
+     "shape": [
+      8192,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / qkv M=8192 N=6144 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 2.94181,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 4.07446,
+     "triton_over_best": 1.385,
+     "reference_ms": 3.34657,
+     "best_over_reference": 0.879
+    },
+    {
+     "shape": [
+      8192,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / mlp_up M=8192 N=28672 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 14.03,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 18.82998,
+     "triton_over_best": 1.342,
+     "reference_ms": 15.87611,
+     "best_over_reference": 0.884
+    },
+    {
+     "shape": [
+      8192,
+      4096,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / mlp_down M=8192 N=4096 K=14336",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 6.90111,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 11.20759,
+     "triton_over_best": 1.624,
+     "reference_ms": 7.51677,
+     "best_over_reference": 0.918
+    },
+    {
+     "shape": [
+      1,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / qkv M=1 N=5120 K=2048",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 0.04532,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.04842,
+     "triton_over_best": 1.068,
+     "reference_ms": 0.04856,
+     "best_over_reference": 0.933
+    },
+    {
+     "shape": [
+      1,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / lm_head M=1 N=248320 K=2048",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 1.84894,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 1.85646,
+     "triton_over_best": 1.004,
+     "reference_ms": 1.86,
+     "best_over_reference": 0.994
+    },
+    {
+     "shape": [
+      8,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / qkv M=8 N=5120 K=2048",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.04616,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.0482,
+     "triton_over_best": 1.044,
+     "reference_ms": 0.04848,
+     "best_over_reference": 0.952
+    },
+    {
+     "shape": [
+      8,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / lm_head M=8 N=248320 K=2048",
+     "best_impl": "triton/triton/tiled/auto",
+     "best_ms": 1.86736,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 1.86736,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.87086,
+     "best_over_reference": 0.998
+    },
+    {
+     "shape": [
+      64,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / qkv M=64 N=5120 K=2048",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.04784,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.05862,
+     "triton_over_best": 1.225,
+     "reference_ms": 0.0496,
+     "best_over_reference": 0.965
+    },
+    {
+     "shape": [
+      64,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / lm_head M=64 N=248320 K=2048",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 1.93802,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 1.9542,
+     "triton_over_best": 1.008,
+     "reference_ms": 1.94724,
+     "best_over_reference": 0.995
+    },
+    {
+     "shape": [
+      2048,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / qkv M=2048 N=5120 K=2048",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.30496,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.39176,
+     "triton_over_best": 1.285,
+     "reference_ms": 0.39434,
+     "best_over_reference": 0.773
+    },
+    {
+     "shape": [
+      8192,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / qkv M=8192 N=5120 K=2048",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 1.23297,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 1.62676,
+     "triton_over_best": 1.319,
+     "reference_ms": 1.41751,
+     "best_over_reference": 0.87
+    },
+    {
+     "shape": [
+      1,
+      5120,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / qkv M=1 N=5120 K=2880",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 0.06048,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.06444,
+     "triton_over_best": 1.065,
+     "reference_ms": 0.06392,
+     "best_over_reference": 0.946
+    },
+    {
+     "shape": [
+      1,
+      2880,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / o M=1 N=2880 K=4096",
+     "best_impl": "hip/native/gemv_kn/gfx12",
+     "best_ms": 0.04956,
+     "chosen_impl": "hip/native/gemv_kn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.07468,
+     "triton_over_best": 1.507,
+     "reference_ms": 0.0554,
+     "best_over_reference": 0.895
+    },
+    {
+     "shape": [
+      8,
+      5120,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / qkv M=8 N=5120 K=2880",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.06104,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.06412,
+     "triton_over_best": 1.05,
+     "reference_ms": 0.06376,
+     "best_over_reference": 0.957
+    },
+    {
+     "shape": [
+      8,
+      2880,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / o M=8 N=2880 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.05088,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.07506,
+     "triton_over_best": 1.475,
+     "reference_ms": 0.0554,
+     "best_over_reference": 0.918
+    },
+    {
+     "shape": [
+      64,
+      5120,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / qkv M=64 N=5120 K=2880",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.06276,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.07752,
+     "triton_over_best": 1.235,
+     "reference_ms": 0.0652,
+     "best_over_reference": 0.963
+    },
+    {
+     "shape": [
+      64,
+      2880,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / o M=64 N=2880 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.05624,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.10336,
+     "triton_over_best": 1.838,
+     "reference_ms": 0.05804,
+     "best_over_reference": 0.969
+    },
+    {
+     "shape": [
+      2048,
+      5120,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / qkv M=2048 N=5120 K=2880",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.41422,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.54497,
+     "triton_over_best": 1.316,
+     "reference_ms": 0.55401,
+     "best_over_reference": 0.748
+    },
+    {
+     "shape": [
+      2048,
+      2880,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / o M=2048 N=2880 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 0.3683,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 0.51635,
+     "triton_over_best": 1.402,
+     "reference_ms": 0.40222,
+     "best_over_reference": 0.916
+    },
+    {
+     "shape": [
+      8192,
+      5120,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / qkv M=8192 N=5120 K=2880",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 1.74112,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 2.26293,
+     "triton_over_best": 1.3,
+     "reference_ms": 1.98002,
+     "best_over_reference": 0.879
+    },
+    {
+     "shape": [
+      8192,
+      2880,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / o M=8192 N=2880 K=4096",
+     "best_impl": "hip/native/gemm_nn/gfx12",
+     "best_ms": 1.4556,
+     "chosen_impl": "hip/native/gemm_nn/gfx12",
+     "triton_impl": "triton/triton/tiled/auto",
+     "triton_ms": 2.11796,
+     "triton_over_best": 1.455,
+     "reference_ms": 11.20677,
+     "best_over_reference": 0.13
+    }
+   ]
+  },
+  "gemm_quant": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / qkv fp8_block M=1 N=6144 K=4096",
+     "best_impl": "hip/native/dense_fp8_block/gemv",
+     "best_ms": 0.05644,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.07892,
+     "triton_over_best": 1.398
+    },
+    {
+     "shape": [
+      1,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / qkv int8 M=1 N=6144 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.05528,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.31452,
+     "triton_over_best": 5.69,
+     "reference_ms": 0.93733,
+     "best_over_reference": 0.059
+    },
+    {
+     "shape": [
+      1,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / mlp_up fp8_block M=1 N=28672 K=4096",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.22298,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.27622,
+     "triton_over_best": 1.239
+    },
+    {
+     "shape": [
+      1,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / mlp_up int8 M=1 N=28672 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.2379,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 1.35453,
+     "triton_over_best": 5.694,
+     "reference_ms": 4.12273,
+     "best_over_reference": 0.058
+    },
+    {
+     "shape": [
+      8,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / qkv fp8_block M=8 N=6144 K=4096",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.05816,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      8,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / qkv int8 M=8 N=6144 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.0559,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.3213,
+     "triton_over_best": 5.748,
+     "reference_ms": 0.91421,
+     "best_over_reference": 0.061
+    },
+    {
+     "shape": [
+      8,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / mlp_up fp8_block M=8 N=28672 K=4096",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.23948,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      8,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / mlp_up int8 M=8 N=28672 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.23942,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 1.37427,
+     "triton_over_best": 5.74,
+     "reference_ms": 4.17161,
+     "best_over_reference": 0.057
+    },
+    {
+     "shape": [
+      64,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / qkv fp8_block M=64 N=6144 K=4096",
+     "best_impl": "hip/native/dense_fp8_block/tiled",
+     "best_ms": 0.0786,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      64,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / qkv int8 M=64 N=6144 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.06232,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.32654,
+     "triton_over_best": 5.24,
+     "reference_ms": 0.92157,
+     "best_over_reference": 0.068
+    },
+    {
+     "shape": [
+      64,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / mlp_up fp8_block M=64 N=28672 K=4096",
+     "best_impl": "hip/native/dense_fp8_block/tiled",
+     "best_ms": 0.27182,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      64,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / mlp_up int8 M=64 N=28672 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.26116,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 1.52791,
+     "triton_over_best": 5.85,
+     "reference_ms": 4.24523,
+     "best_over_reference": 0.062
+    },
+    {
+     "shape": [
+      2048,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | prefill 2048 / qkv fp8_block M=2048 N=6144 K=4096",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.51966,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      2048,
+      6144,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | prefill 2048 / qkv int8 M=2048 N=6144 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.49786,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 12.08343,
+     "triton_over_best": 24.271,
+     "reference_ms": 7.7401,
+     "best_over_reference": 0.064
+    },
+    {
+     "shape": [
+      2048,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Llama-3.1-8B | prefill 2048 / mlp_up fp8_block M=2048 N=28672 K=4096",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 2.47198,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      2048,
+      28672,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Llama-3.1-8B | prefill 2048 / mlp_up int8 M=2048 N=28672 K=4096",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 2.34828,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 59.03726,
+     "triton_over_best": 25.141,
+     "reference_ms": 36.45721,
+     "best_over_reference": 0.064
+    },
+    {
+     "shape": [
+      1,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / qkv fp8_block M=1 N=5120 K=2048",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.02988,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.04672,
+     "triton_over_best": 1.564
+    },
+    {
+     "shape": [
+      1,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / qkv int8 M=1 N=5120 K=2048",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.02744,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.16324,
+     "triton_over_best": 5.949,
+     "reference_ms": 0.35988,
+     "best_over_reference": 0.076
+    },
+    {
+     "shape": [
+      1,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / lm_head fp8_block M=1 N=248320 K=2048",
+     "best_impl": "hip/native/dense_fp8_block/gemv",
+     "best_ms": 0.93345,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 1.03935,
+     "triton_over_best": 1.113
+    },
+    {
+     "shape": [
+      8,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / qkv fp8_block M=8 N=5120 K=2048",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.02932,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      8,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / qkv int8 M=8 N=5120 K=2048",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.0278,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.164,
+     "triton_over_best": 5.899,
+     "reference_ms": 0.31992,
+     "best_over_reference": 0.087
+    },
+    {
+     "shape": [
+      8,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / lm_head fp8_block M=8 N=248320 K=2048",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 1.00407,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      64,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / qkv fp8_block M=64 N=5120 K=2048",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.04012,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      64,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / qkv int8 M=64 N=5120 K=2048",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.03308,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 0.16672,
+     "triton_over_best": 5.04,
+     "reference_ms": 0.32566,
+     "best_over_reference": 0.102
+    },
+    {
+     "shape": [
+      64,
+      248320,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / lm_head fp8_block M=64 N=248320 K=2048",
+     "best_impl": "hip/native/dense_fp8_block/tiled",
+     "best_ms": 1.15129,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      2048,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "fp8_block",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / qkv fp8_block M=2048 N=5120 K=2048",
+     "best_impl": "hip/native/fp8_block_linear/w8a16_w8a8",
+     "best_ms": 0.26142,
+     "chosen_impl": "hip/native/fp8_block_linear/w8a16_w8a8"
+    },
+    {
+     "shape": [
+      2048,
+      5120,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "int8",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / qkv int8 M=2048 N=5120 K=2048",
+     "best_impl": "hip/native/dense_i8_g12/kn",
+     "best_ms": 0.25162,
+     "chosen_impl": "hip/native/dense_i8_g12/kn",
+     "triton_impl": "triton/triton/dequant_tiled/bm64_bn64_bk32",
+     "triton_ms": 4.93804,
+     "triton_over_best": 19.625,
+     "reference_ms": 3.09629,
+     "best_over_reference": 0.081
+    }
+   ]
+  },
+  "l2norm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / rows=32 D=128",
+     "best_impl": "triton/triton/l2norm/blockwise",
+     "best_ms": 0.00217,
+     "chosen_impl": "triton/triton/l2norm/blockwise",
+     "triton_impl": "triton/triton/l2norm/blockwise",
+     "triton_ms": 0.00217,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01894,
+     "best_over_reference": 0.115
+    },
+    {
+     "shape": [
+      256,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / rows=256 D=128",
+     "best_impl": "triton/triton/l2norm/blockwise",
+     "best_ms": 0.00227,
+     "chosen_impl": "triton/triton/l2norm/blockwise",
+     "triton_impl": "triton/triton/l2norm/blockwise",
+     "triton_ms": 0.00227,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01935,
+     "best_over_reference": 0.117
+    },
+    {
+     "shape": [
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / rows=2048 D=128",
+     "best_impl": "hip/native/fg_l2norm/gfx12",
+     "best_ms": 0.00289,
+     "chosen_impl": "hip/native/fg_l2norm/gfx12",
+     "triton_impl": "triton/triton/l2norm/blockwise",
+     "triton_ms": 0.0137,
+     "triton_over_best": 4.74,
+     "reference_ms": 0.05518,
+     "best_over_reference": 0.052
+    },
+    {
+     "shape": [
+      65536,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / rows=65536 D=128",
+     "best_impl": "hip/native/fg_l2norm/gfx12",
+     "best_ms": 0.06036,
+     "chosen_impl": "hip/native/fg_l2norm/gfx12",
+     "triton_impl": "triton/triton/l2norm/blockwise",
+     "triton_ms": 0.08536,
+     "triton_over_best": 1.414,
+     "reference_ms": 0.4245,
+     "best_over_reference": 0.142
+    },
+    {
+     "shape": [
+      262144,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / rows=262144 D=128",
+     "best_impl": "hip/native/fg_l2norm/gfx12",
+     "best_ms": 0.23812,
+     "chosen_impl": "hip/native/fg_l2norm/gfx12",
+     "triton_impl": "triton/triton/l2norm/blockwise",
+     "triton_ms": 0.32978,
+     "triton_over_best": 1.385,
+     "reference_ms": 2.53675,
+     "best_over_reference": 0.094
+    }
+   ]
+  },
+  "moe_dispatch_index": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      8,
+      256
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 k=8 E=256",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00235,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8,
+      8,
+      256
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 k=8 E=256",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00236,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      64,
+      8,
+      256
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 k=8 E=256",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00334,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      2048,
+      8,
+      256
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 k=8 E=256",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.12097,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8192,
+      8,
+      256
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 k=8 E=256",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.28369,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      1,
+      8,
+      128
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 k=8 E=128",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00234,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8,
+      8,
+      128
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 k=8 E=128",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00235,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      64,
+      8,
+      128
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 k=8 E=128",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00334,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      2048,
+      8,
+      128
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 k=8 E=128",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.03697,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8192,
+      8,
+      128
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 8192 / T=8192 k=8 E=128",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.2116,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      1,
+      4,
+      32
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 k=4 E=32",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00232,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8,
+      4,
+      32
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 k=4 E=32",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00231,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      64,
+      4,
+      32
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 k=4 E=32",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.00269,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      2048,
+      4,
+      32
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / T=2048 k=4 E=32",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.01692,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    },
+    {
+     "shape": [
+      8192,
+      4,
+      32
+     ],
+     "dtype": "int32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / T=8192 k=4 E=32",
+     "best_impl": "hip/native/moe_dispatch_index/ballot_scan",
+     "best_ms": 0.06054,
+     "chosen_impl": "hip/native/moe_dispatch_index/ballot_scan"
+    }
+   ]
+  },
+  "moe_fused_gate": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / T=1 N=256 groups=8/4 k=8 shared=1",
+     "best_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "best_ms": 0.00375,
+     "chosen_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "reference_ms": 0.07281,
+     "best_over_reference": 0.052
+    },
+    {
+     "shape": [
+      8,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / T=8 N=256 groups=8/4 k=8 shared=1",
+     "best_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "best_ms": 0.00376,
+     "chosen_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "reference_ms": 0.07635,
+     "best_over_reference": 0.049
+    },
+    {
+     "shape": [
+      64,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / T=64 N=256 groups=8/4 k=8 shared=1",
+     "best_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "best_ms": 0.00377,
+     "chosen_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "reference_ms": 0.07788,
+     "best_over_reference": 0.048
+    },
+    {
+     "shape": [
+      2048,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 2048 / T=2048 N=256 groups=8/4 k=8 shared=1",
+     "best_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "best_ms": 0.01036,
+     "chosen_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "reference_ms": 0.22649,
+     "best_over_reference": 0.046
+    },
+    {
+     "shape": [
+      8192,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 8192 / T=8192 N=256 groups=8/4 k=8 shared=1",
+     "best_impl": "hip/native/moe_fused_gate/warp_token_grouped",
+     "best_ms": 0.03252,
+     "chosen_impl": "hip/native/moe_fused_gate/warp_token_grouped"
+    }
+   ]
+  },
+  "moe_sigmoid_gate": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      257,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / T=1 N=256 shared=1 k=8",
+     "best_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "best_ms": 0.00367,
+     "chosen_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "reference_ms": 0.04329,
+     "best_over_reference": 0.085
+    },
+    {
+     "shape": [
+      8,
+      257,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / T=8 N=256 shared=1 k=8",
+     "best_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "best_ms": 0.00358,
+     "chosen_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "reference_ms": 0.04576,
+     "best_over_reference": 0.078
+    },
+    {
+     "shape": [
+      64,
+      257,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / T=64 N=256 shared=1 k=8",
+     "best_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "best_ms": 0.00359,
+     "chosen_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "reference_ms": 0.04757,
+     "best_over_reference": 0.075
+    },
+    {
+     "shape": [
+      2048,
+      257,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 2048 / T=2048 N=256 shared=1 k=8",
+     "best_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "best_ms": 0.01057,
+     "chosen_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "reference_ms": 0.10709,
+     "best_over_reference": 0.099
+    },
+    {
+     "shape": [
+      8192,
+      257,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 8192 / T=8192 N=256 shared=1 k=8",
+     "best_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "best_ms": 0.03488,
+     "chosen_impl": "hip/native/moe_sigmoid_gate/warp_token",
+     "reference_ms": 0.27536,
+     "best_over_reference": 0.127
+    }
+   ]
+  },
+  "moe_topk": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 E=256 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00284,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00447,
+     "triton_over_best": 1.574,
+     "reference_ms": 0.0206,
+     "best_over_reference": 0.138
+    },
+    {
+     "shape": [
+      8,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 E=256 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00284,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00443,
+     "triton_over_best": 1.56,
+     "reference_ms": 0.02126,
+     "best_over_reference": 0.134
+    },
+    {
+     "shape": [
+      64,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 E=256 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00285,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00449,
+     "triton_over_best": 1.575,
+     "reference_ms": 0.02309,
+     "best_over_reference": 0.123
+    },
+    {
+     "shape": [
+      2048,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 E=256 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00653,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.02519,
+     "triton_over_best": 3.858,
+     "reference_ms": 0.06438,
+     "best_over_reference": 0.101
+    },
+    {
+     "shape": [
+      8192,
+      256,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 E=256 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.02342,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.08936,
+     "triton_over_best": 3.816,
+     "reference_ms": 0.19724,
+     "best_over_reference": 0.119
+    },
+    {
+     "shape": [
+      1,
+      512,
+      10
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-Next-80B-A3B | decode bs=1 ctx=1024 / T=1 E=512 k=10",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.0033,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.0055,
+     "triton_over_best": 1.667,
+     "reference_ms": 0.02207,
+     "best_over_reference": 0.15
+    },
+    {
+     "shape": [
+      8,
+      512,
+      10
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-Next-80B-A3B | decode bs=8 ctx=1024 / T=8 E=512 k=10",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00329,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00549,
+     "triton_over_best": 1.669,
+     "reference_ms": 0.02427,
+     "best_over_reference": 0.136
+    },
+    {
+     "shape": [
+      64,
+      512,
+      10
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-Next-80B-A3B | decode bs=64 ctx=1024 / T=64 E=512 k=10",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00333,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00556,
+     "triton_over_best": 1.67,
+     "reference_ms": 0.02711,
+     "best_over_reference": 0.123
+    },
+    {
+     "shape": [
+      2048,
+      512,
+      10
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-Next-80B-A3B | prefill 2048 / T=2048 E=512 k=10",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.01816,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.03864,
+     "triton_over_best": 2.128,
+     "reference_ms": 0.2048,
+     "best_over_reference": 0.089
+    },
+    {
+     "shape": [
+      8192,
+      512,
+      10
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-Next-80B-A3B | prefill 8192 / T=8192 E=512 k=10",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.04012,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.12512,
+     "triton_over_best": 3.119,
+     "reference_ms": 0.48536,
+     "best_over_reference": 0.083
+    },
+    {
+     "shape": [
+      1,
+      128,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 E=128 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00271,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00437,
+     "triton_over_best": 1.613,
+     "reference_ms": 0.01873,
+     "best_over_reference": 0.145
+    },
+    {
+     "shape": [
+      8,
+      128,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 E=128 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00272,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00435,
+     "triton_over_best": 1.599,
+     "reference_ms": 0.01938,
+     "best_over_reference": 0.14
+    },
+    {
+     "shape": [
+      64,
+      128,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 E=128 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.0027,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00437,
+     "triton_over_best": 1.619,
+     "reference_ms": 0.02083,
+     "best_over_reference": 0.13
+    },
+    {
+     "shape": [
+      2048,
+      128,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 E=128 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.00493,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.02312,
+     "triton_over_best": 4.69,
+     "reference_ms": 0.0345,
+     "best_over_reference": 0.143
+    },
+    {
+     "shape": [
+      8192,
+      128,
+      8
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 8192 / T=8192 E=128 k=8",
+     "best_impl": "hip/native/moe_router/gfx12",
+     "best_ms": 0.01752,
+     "chosen_impl": "hip/native/moe_router/gfx12",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.0822,
+     "triton_over_best": 4.692,
+     "reference_ms": 0.10952,
+     "best_over_reference": 0.16
+    },
+    {
+     "shape": [
+      1,
+      32,
+      4
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 E=32 k=4",
+     "best_impl": "triton/triton/moe_topk/iterative",
+     "best_ms": 0.00286,
+     "chosen_impl": "triton/triton/moe_topk/iterative",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00286,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01713,
+     "best_over_reference": 0.167
+    },
+    {
+     "shape": [
+      8,
+      32,
+      4
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 E=32 k=4",
+     "best_impl": "triton/triton/moe_topk/iterative",
+     "best_ms": 0.00285,
+     "chosen_impl": "triton/triton/moe_topk/iterative",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00285,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.0175,
+     "best_over_reference": 0.163
+    },
+    {
+     "shape": [
+      64,
+      32,
+      4
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 E=32 k=4",
+     "best_impl": "triton/triton/moe_topk/iterative",
+     "best_ms": 0.00285,
+     "chosen_impl": "triton/triton/moe_topk/iterative",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.00285,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01832,
+     "best_over_reference": 0.156
+    },
+    {
+     "shape": [
+      2048,
+      32,
+      4
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / T=2048 E=32 k=4",
+     "best_impl": "triton/triton/moe_topk/iterative",
+     "best_ms": 0.01036,
+     "chosen_impl": "triton/triton/moe_topk/iterative",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.01036,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.03052,
+     "best_over_reference": 0.339
+    },
+    {
+     "shape": [
+      8192,
+      32,
+      4
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / T=8192 E=32 k=4",
+     "best_impl": "triton/triton/moe_topk/iterative",
+     "best_ms": 0.03336,
+     "chosen_impl": "triton/triton/moe_topk/iterative",
+     "triton_impl": "triton/triton/moe_topk/iterative",
+     "triton_ms": 0.03336,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.06216,
+     "best_over_reference": 0.537
+    }
+   ]
+  },
+  "mrope_fused": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      256,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / nt=1 Hq=16 Hkv=2 hs=256 rd=64",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.00272,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.08376,
+     "best_over_reference": 0.032
+    },
+    {
+     "shape": [
+      8,
+      256,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / nt=8 Hq=16 Hkv=2 hs=256 rd=64",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.00276,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.09415,
+     "best_over_reference": 0.029
+    },
+    {
+     "shape": [
+      64,
+      256,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / nt=64 Hq=16 Hkv=2 hs=256 rd=64",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.0035,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.1042,
+     "best_over_reference": 0.034
+    },
+    {
+     "shape": [
+      2048,
+      256,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / nt=2048 Hq=16 Hkv=2 hs=256 rd=64",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.07176,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.49692,
+     "best_over_reference": 0.144
+    },
+    {
+     "shape": [
+      8192,
+      256,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / nt=8192 Hq=16 Hkv=2 hs=256 rd=64",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.28,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 2.6137,
+     "best_over_reference": 0.107
+    },
+    {
+     "shape": [
+      1,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-VL-8B | decode bs=1 ctx=1024 / nt=1 Hq=32 Hkv=8 hs=128 rd=128",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.00261,
+     "chosen_impl": "hip/native/mrope_fused/block_token"
+    },
+    {
+     "shape": [
+      8,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-VL-8B | decode bs=8 ctx=1024 / nt=8 Hq=32 Hkv=8 hs=128 rd=128",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.00268,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.09901,
+     "best_over_reference": 0.027
+    },
+    {
+     "shape": [
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-VL-8B | decode bs=64 ctx=1024 / nt=64 Hq=32 Hkv=8 hs=128 rd=128",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.00335,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.10992,
+     "best_over_reference": 0.03
+    },
+    {
+     "shape": [
+      2048,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-VL-8B | prefill 2048 / nt=2048 Hq=32 Hkv=8 hs=128 rd=128",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.0834,
+     "chosen_impl": "hip/native/mrope_fused/block_token",
+     "reference_ms": 0.83261,
+     "best_over_reference": 0.1
+    },
+    {
+     "shape": [
+      8192,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-VL-8B | prefill 8192 / nt=8192 Hq=32 Hkv=8 hs=128 rd=128",
+     "best_impl": "hip/native/mrope_fused/block_token",
+     "best_ms": 0.33194,
+     "chosen_impl": "hip/native/mrope_fused/block_token"
+    }
+   ]
+  },
+  "paged_decode_attention": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / B=1 L=1024 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.00786,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.01125,
+     "triton_over_best": 1.431
+    },
+    {
+     "shape": [
+      8,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / B=8 L=1024 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.0407,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.046,
+     "triton_over_best": 1.13
+    },
+    {
+     "shape": [
+      32,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=32 ctx=1024 / B=32 L=1024 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.13222,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.15592,
+     "triton_over_best": 1.179
+    },
+    {
+     "shape": [
+      64,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / B=64 L=1024 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.25598,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.31456,
+     "triton_over_best": 1.229
+    },
+    {
+     "shape": [
+      1,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=4096 / B=1 L=4096 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.0272,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.02916,
+     "triton_over_best": 1.072
+    },
+    {
+     "shape": [
+      1,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=16384 / B=1 L=16384 Hq=32 Hkv=4 D=128 page=16",
+     "best_impl": "hip/native/flash_decode/work_routed",
+     "best_ms": 0.0726,
+     "chosen_impl": "hip/native/flash_decode/work_routed",
+     "triton_impl": "triton/triton/paged_split_kv/s4",
+     "triton_ms": 0.07612,
+     "triton_over_best": 1.048
+    }
+   ]
+  },
+  "per_token_group_quant_int8": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / T=1 cols=4096 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00227,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.02495,
+     "best_over_reference": 0.091
+    },
+    {
+     "shape": [
+      256,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / T=8 cols=4096 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00232,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.02689,
+     "best_over_reference": 0.086
+    },
+    {
+     "shape": [
+      2048,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / T=64 cols=4096 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00285,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.08097,
+     "best_over_reference": 0.035
+    },
+    {
+     "shape": [
+      65536,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / T=2048 cols=4096 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.05136,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.38864,
+     "best_over_reference": 0.132
+    },
+    {
+     "shape": [
+      262144,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / T=8192 cols=4096 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.19204,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 2.62474,
+     "best_over_reference": 0.073
+    },
+    {
+     "shape": [
+      16,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 cols=2048 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00225,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.02559,
+     "best_over_reference": 0.088
+    },
+    {
+     "shape": [
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 cols=2048 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00225,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.02587,
+     "best_over_reference": 0.087
+    },
+    {
+     "shape": [
+      1024,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 cols=2048 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.00249,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.02862,
+     "best_over_reference": 0.087
+    },
+    {
+     "shape": [
+      32768,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 cols=2048 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.02768,
+     "chosen_impl": "hip/native/ptq_int8/warp_group",
+     "reference_ms": 0.17684,
+     "best_over_reference": 0.157
+    },
+    {
+     "shape": [
+      131072,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 cols=2048 g=128",
+     "best_impl": "hip/native/ptq_int8/warp_group",
+     "best_ms": 0.09764,
+     "chosen_impl": "hip/native/ptq_int8/warp_group"
+    }
+   ]
+  },
+  "rms_norm": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=1 ctx=1024 / T=1 hidden=4096",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00253,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00253,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02175,
+     "best_over_reference": 0.116
+    },
+    {
+     "shape": [
+      8,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=8 ctx=1024 / T=8 hidden=4096",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00258,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00258,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02493,
+     "best_over_reference": 0.103
+    },
+    {
+     "shape": [
+      64,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | decode bs=64 ctx=1024 / T=64 hidden=4096",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00301,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00301,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.06299,
+     "best_over_reference": 0.048
+    },
+    {
+     "shape": [
+      2048,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | prefill 2048 / T=2048 hidden=4096",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.05834,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.05834,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.34808,
+     "best_over_reference": 0.168
+    },
+    {
+     "shape": [
+      8192,
+      4096
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-9B | prefill 8192 / T=8192 hidden=4096",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.24016,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.24016,
+     "triton_over_best": 1.0,
+     "reference_ms": 2.65749,
+     "best_over_reference": 0.09
+    },
+    {
+     "shape": [
+      1,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 hidden=2048",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00249,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00249,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02214,
+     "best_over_reference": 0.112
+    },
+    {
+     "shape": [
+      8,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 hidden=2048",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00252,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00252,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02297,
+     "best_over_reference": 0.11
+    },
+    {
+     "shape": [
+      64,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 hidden=2048",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.0027,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.0027,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02671,
+     "best_over_reference": 0.101
+    },
+    {
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 hidden=2048",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.03208,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.03208,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.16468,
+     "best_over_reference": 0.195
+    },
+    {
+     "shape": [
+      8192,
+      2048
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 hidden=2048",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.11814,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.11814,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.30527,
+     "best_over_reference": 0.091
+    },
+    {
+     "shape": [
+      1,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=1 ctx=1024 / T=1 hidden=8192",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00275,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00275,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02157,
+     "best_over_reference": 0.127
+    },
+    {
+     "shape": [
+      8,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=8 ctx=1024 / T=8 hidden=8192",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00286,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00286,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02381,
+     "best_over_reference": 0.12
+    },
+    {
+     "shape": [
+      64,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | decode bs=64 ctx=1024 / T=64 hidden=8192",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00378,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00378,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.0552,
+     "best_over_reference": 0.068
+    },
+    {
+     "shape": [
+      2048,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | prefill 2048 / T=2048 hidden=8192",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.11804,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.11804,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.30817,
+     "best_over_reference": 0.09
+    },
+    {
+     "shape": [
+      8192,
+      8192
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-70B | prefill 8192 / T=8192 hidden=8192",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.50732,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.50732,
+     "triton_over_best": 1.0,
+     "reference_ms": 5.2614,
+     "best_over_reference": 0.096
+    },
+    {
+     "shape": [
+      1,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 hidden=2880",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00244,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00244,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02397,
+     "best_over_reference": 0.102
+    },
+    {
+     "shape": [
+      8,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 hidden=2880",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00247,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00247,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02441,
+     "best_over_reference": 0.101
+    },
+    {
+     "shape": [
+      64,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 hidden=2880",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.00277,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.00277,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02895,
+     "best_over_reference": 0.096
+    },
+    {
+     "shape": [
+      2048,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / T=2048 hidden=2880",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.04292,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.04292,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.24514,
+     "best_over_reference": 0.175
+    },
+    {
+     "shape": [
+      8192,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / T=8192 hidden=2880",
+     "best_impl": "triton/triton/rms_norm/blockwise",
+     "best_ms": 0.16834,
+     "chosen_impl": "triton/triton/rms_norm/blockwise",
+     "triton_impl": "triton/triton/rms_norm/blockwise",
+     "triton_ms": 0.16834,
+     "triton_over_best": 1.0,
+     "reference_ms": 1.85823,
+     "best_over_reference": 0.091
+    }
+   ]
+  },
+  "rope": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      16,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / N=1 Hq=16 Hkv=2 D=256 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00269,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.00477,
+     "triton_over_best": 1.773,
+     "reference_ms": 0.03011,
+     "best_over_reference": 0.089
+    },
+    {
+     "shape": [
+      8,
+      16,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / N=8 Hq=16 Hkv=2 D=256 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00272,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.00481,
+     "triton_over_best": 1.768,
+     "reference_ms": 0.03366,
+     "best_over_reference": 0.081
+    },
+    {
+     "shape": [
+      64,
+      16,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / N=64 Hq=16 Hkv=2 D=256 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00279,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.01678,
+     "triton_over_best": 6.014,
+     "reference_ms": 0.03562,
+     "best_over_reference": 0.078
+    },
+    {
+     "shape": [
+      2048,
+      16,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / N=2048 Hq=16 Hkv=2 D=256 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.02184,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.06428,
+     "triton_over_best": 2.943,
+     "reference_ms": 0.17978,
+     "best_over_reference": 0.121
+    },
+    {
+     "shape": [
+      8192,
+      16,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / N=8192 Hq=16 Hkv=2 D=256 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.07832,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.20988,
+     "triton_over_best": 2.68,
+     "reference_ms": 0.68181,
+     "best_over_reference": 0.115
+    },
+    {
+     "shape": [
+      1,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / N=1 Hq=32 Hkv=4 D=128 rd=128",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00259,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.00458,
+     "triton_over_best": 1.768,
+     "reference_ms": 0.03047,
+     "best_over_reference": 0.085
+    },
+    {
+     "shape": [
+      8,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / N=8 Hq=32 Hkv=4 D=128 rd=128",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00265,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.00469,
+     "triton_over_best": 1.77,
+     "reference_ms": 0.03318,
+     "best_over_reference": 0.08
+    },
+    {
+     "shape": [
+      64,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / N=64 Hq=32 Hkv=4 D=128 rd=128",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00329,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.01702,
+     "triton_over_best": 5.173,
+     "reference_ms": 0.0711,
+     "best_over_reference": 0.046
+    },
+    {
+     "shape": [
+      2048,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 2048 / N=2048 Hq=32 Hkv=4 D=128 rd=128",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.07228,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.202,
+     "triton_over_best": 2.795,
+     "reference_ms": 0.66247,
+     "best_over_reference": 0.109
+    },
+    {
+     "shape": [
+      8192,
+      32,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 8192 / N=8192 Hq=32 Hkv=4 D=128 rd=128",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.29668,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 1.0816,
+     "triton_over_best": 3.646,
+     "reference_ms": 2.8455,
+     "best_over_reference": 0.104
+    },
+    {
+     "shape": [
+      1,
+      64,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / N=1 Hq=64 Hkv=8 D=64 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00256,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.00458,
+     "triton_over_best": 1.789,
+     "reference_ms": 0.03037,
+     "best_over_reference": 0.084
+    },
+    {
+     "shape": [
+      8,
+      64,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / N=8 Hq=64 Hkv=8 D=64 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00261,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.01592,
+     "triton_over_best": 6.1,
+     "reference_ms": 0.03304,
+     "best_over_reference": 0.079
+    },
+    {
+     "shape": [
+      64,
+      64,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / N=64 Hq=64 Hkv=8 D=64 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.00324,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.01993,
+     "triton_over_best": 6.151,
+     "reference_ms": 0.07099,
+     "best_over_reference": 0.046
+    },
+    {
+     "shape": [
+      2048,
+      64,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / N=2048 Hq=64 Hkv=8 D=64 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.0696,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 0.28416,
+     "triton_over_best": 4.083,
+     "reference_ms": 0.65825,
+     "best_over_reference": 0.106
+    },
+    {
+     "shape": [
+      8192,
+      64,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / N=8192 Hq=64 Hkv=8 D=64 rd=64",
+     "best_impl": "hip/native/rope_qk/gfx12",
+     "best_ms": 0.28794,
+     "chosen_impl": "hip/native/rope_qk/gfx12",
+     "triton_impl": "triton/triton/rope/neox",
+     "triton_ms": 1.40868,
+     "triton_over_best": 4.892,
+     "reference_ms": 2.8237,
+     "best_over_reference": 0.102
+    }
+   ]
+  },
+  "sage_attention": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      32,
+      4352,
+      4352,
+      128
+     ],
+     "dtype": "float16",
+     "quantization": "none",
+     "label": "Qwen-Image-2.1 | 1024x1024 / HND S=4352 H=32 D=128 full",
+     "best_impl": "hip/native/sage_attention/int8_qk_fp16_pv",
+     "best_ms": 2.73402,
+     "chosen_impl": "hip/native/sage_attention/int8_qk_fp16_pv"
+    },
+    {
+     "shape": [
+      1,
+      56,
+      16320,
+      16320,
+      128
+     ],
+     "dtype": "float16",
+     "quantization": "none",
+     "label": "MiniMax-H3 | 544x960x124 / HND S=16320 H=56 D=128 full",
+     "best_impl": "hip/native/sage_attention/int8_qk_fp16_pv",
+     "best_ms": 60.62628,
+     "chosen_impl": "hip/native/sage_attention/int8_qk_fp16_pv"
+    },
+    {
+     "shape": [
+      1,
+      40,
+      32760,
+      32760,
+      128
+     ],
+     "dtype": "float16",
+     "quantization": "none",
+     "label": "Wan2.2-T2V-A14B | 480p 832x480x81 / HND S=32760 H=40 D=128 full",
+     "best_impl": "hip/native/sage_attention/int8_qk_fp16_pv",
+     "best_ms": 170.09174,
+     "chosen_impl": "hip/native/sage_attention/int8_qk_fp16_pv"
+    },
+    {
+     "shape": [
+      1,
+      32,
+      4352,
+      4352,
+      128
+     ],
+     "dtype": "float16",
+     "quantization": "none",
+     "label": "Qwen-Image-2.1 | 1024x1024 / NHD S=4352 H=32 D=128 full",
+     "best_impl": "hip/native/sage_attention/int8_qk_fp16_pv",
+     "best_ms": 2.84202,
+     "chosen_impl": "hip/native/sage_attention/int8_qk_fp16_pv"
+    },
+    {
+     "shape": [
+      1,
+      32,
+      4352,
+      4352,
+      128
+     ],
+     "dtype": "float16",
+     "quantization": "none",
+     "label": "Qwen-Image-2.1 | 1024x1024 / HND S=4352 H=32 D=128 causal",
+     "best_impl": "hip/native/sage_attention/int8_qk_fp16_pv",
+     "best_ms": 1.63537,
+     "chosen_impl": "hip/native/sage_attention/int8_qk_fp16_pv"
+    }
+   ]
+  },
+  "sample": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-27",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / B=1 V=248320 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.00466,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.11014,
+     "triton_over_best": 23.635,
+     "reference_ms": 0.01045,
+     "best_over_reference": 0.446
+    },
+    {
+     "shape": [
+      1,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / B=1 V=248320 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.02508,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel",
+     "reference_ms": 0.47507,
+     "best_over_reference": 0.053
+    },
+    {
+     "shape": [
+      8,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / B=8 V=248320 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.0242,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.13524,
+     "triton_over_best": 5.588,
+     "reference_ms": 0.04756,
+     "best_over_reference": 0.509
+    },
+    {
+     "shape": [
+      8,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / B=8 V=248320 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.04802,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    },
+    {
+     "shape": [
+      64,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / B=64 V=248320 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.11932,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.13812,
+     "triton_over_best": 1.158,
+     "reference_ms": 0.15828,
+     "best_over_reference": 0.754
+    },
+    {
+     "shape": [
+      64,
+      248320
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / B=64 V=248320 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.1488,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    },
+    {
+     "shape": [
+      1,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / B=1 V=128256 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.00371,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.05531,
+     "triton_over_best": 14.908,
+     "reference_ms": 0.02335,
+     "best_over_reference": 0.159
+    },
+    {
+     "shape": [
+      1,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / B=1 V=128256 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.01935,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel",
+     "reference_ms": 0.41778,
+     "best_over_reference": 0.046
+    },
+    {
+     "shape": [
+      8,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / B=8 V=128256 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.01321,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.05504,
+     "triton_over_best": 4.167,
+     "reference_ms": 0.0239,
+     "best_over_reference": 0.553
+    },
+    {
+     "shape": [
+      8,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / B=8 V=128256 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.02742,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    },
+    {
+     "shape": [
+      64,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / B=64 V=128256 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.06592,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.07648,
+     "triton_over_best": 1.16,
+     "reference_ms": 0.07028,
+     "best_over_reference": 0.938
+    },
+    {
+     "shape": [
+      64,
+      128256
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / B=64 V=128256 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.09134,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    },
+    {
+     "shape": [
+      1,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / B=1 V=201088 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.00377,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.08555,
+     "triton_over_best": 22.692,
+     "reference_ms": 0.0099,
+     "best_over_reference": 0.381
+    },
+    {
+     "shape": [
+      1,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / B=1 V=201088 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.0227,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel",
+     "reference_ms": 0.4259,
+     "best_over_reference": 0.053
+    },
+    {
+     "shape": [
+      8,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / B=8 V=201088 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.02044,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.108,
+     "triton_over_best": 5.284,
+     "reference_ms": 0.04652,
+     "best_over_reference": 0.439
+    },
+    {
+     "shape": [
+      8,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / B=8 V=201088 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.04372,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    },
+    {
+     "shape": [
+      64,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / B=64 V=201088 greedy",
+     "best_impl": "hip/native/argmax/split_row",
+     "best_ms": 0.09752,
+     "chosen_impl": "hip/native/argmax/split_row",
+     "triton_impl": "triton/triton/sample/greedy",
+     "triton_ms": 0.11368,
+     "triton_over_best": 1.166,
+     "reference_ms": 0.15566,
+     "best_over_reference": 0.626
+    },
+    {
+     "shape": [
+      64,
+      201088
+     ],
+     "dtype": "float32",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / B=64 V=201088 T=0.8 top_k=50 top_p=0.9",
+     "best_impl": "hip/native/topk_topp/radix_gumbel",
+     "best_ms": 0.12748,
+     "chosen_impl": "hip/native/topk_topp/radix_gumbel"
+    }
+   ]
+  },
+  "silu_and_mul": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / rows=1 inter=14336",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.00242,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.00242,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01129,
+     "best_over_reference": 0.214
+    },
+    {
+     "shape": [
+      8,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / rows=8 inter=14336",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.00284,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.00284,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01454,
+     "best_over_reference": 0.195
+    },
+    {
+     "shape": [
+      64,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / rows=64 inter=14336",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.01528,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.01552,
+     "triton_over_best": 1.016,
+     "reference_ms": 0.0466,
+     "best_over_reference": 0.328
+    },
+    {
+     "shape": [
+      2048,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / rows=2048 inter=14336",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.32712,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.34544,
+     "triton_over_best": 1.056,
+     "reference_ms": 2.18292,
+     "best_over_reference": 0.15
+    },
+    {
+     "shape": [
+      8192,
+      14336
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / rows=8192 inter=14336",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 1.33933,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 1.38979,
+     "triton_over_best": 1.038,
+     "reference_ms": 8.63829,
+     "best_over_reference": 0.155
+    },
+    {
+     "shape": [
+      8,
+      512
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / rows=8 inter=512",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.0022,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.0022,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01144,
+     "best_over_reference": 0.192
+    },
+    {
+     "shape": [
+      64,
+      512
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / rows=64 inter=512",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.00232,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.00232,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01214,
+     "best_over_reference": 0.191
+    },
+    {
+     "shape": [
+      512,
+      512
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / rows=512 inter=512",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.00325,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.0141,
+     "triton_over_best": 4.338,
+     "reference_ms": 0.05938,
+     "best_over_reference": 0.055
+    },
+    {
+     "shape": [
+      16384,
+      512
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / rows=16384 inter=512",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.09628,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.09628,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.44715,
+     "best_over_reference": 0.215
+    },
+    {
+     "shape": [
+      65536,
+      512
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / rows=65536 inter=512",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.37266,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.3764,
+     "triton_over_best": 1.01,
+     "reference_ms": 2.48705,
+     "best_over_reference": 0.15
+    },
+    {
+     "shape": [
+      1,
+      18432
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / rows=1 inter=18432",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.00234,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.00234,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01099,
+     "best_over_reference": 0.213
+    },
+    {
+     "shape": [
+      8,
+      18432
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / rows=8 inter=18432",
+     "best_impl": "triton/triton/silu_and_mul/vec",
+     "best_ms": 0.00289,
+     "chosen_impl": "triton/triton/silu_and_mul/vec",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.00289,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.01499,
+     "best_over_reference": 0.193
+    },
+    {
+     "shape": [
+      64,
+      18432
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / rows=64 inter=18432",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.01704,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.01744,
+     "triton_over_best": 1.023,
+     "reference_ms": 0.05312,
+     "best_over_reference": 0.321
+    },
+    {
+     "shape": [
+      2048,
+      18432
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 2048 / rows=2048 inter=18432",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 0.4204,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 0.44416,
+     "triton_over_best": 1.057,
+     "reference_ms": 2.79555,
+     "best_over_reference": 0.15
+    },
+    {
+     "shape": [
+      8192,
+      18432
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 8192 / rows=8192 inter=18432",
+     "best_impl": "hip/native/fg_act_gated/gfx12",
+     "best_ms": 1.73558,
+     "chosen_impl": "hip/native/fg_act_gated/gfx12",
+     "triton_impl": "triton/triton/silu_and_mul/vec",
+     "triton_ms": 1.79122,
+     "triton_over_best": 1.032,
+     "reference_ms": 11.07687,
+     "best_over_reference": 0.157
+    }
+   ]
+  },
+  "ssd_chunk_scan": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      512,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 512 / b=1 L=512 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan/block_causal",
+     "best_ms": 0.18012,
+     "chosen_impl": "hip/native/chunk_scan/block_causal"
+    },
+    {
+     "shape": [
+      1,
+      2048,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 2048 / b=1 L=2048 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan/block_causal",
+     "best_ms": 0.70945,
+     "chosen_impl": "hip/native/chunk_scan/block_causal"
+    },
+    {
+     "shape": [
+      1,
+      8192,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 8192 / b=1 L=8192 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan/block_causal",
+     "best_ms": 2.8516,
+     "chosen_impl": "hip/native/chunk_scan/block_causal"
+    },
+    {
+     "shape": [
+      1,
+      16384,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 16384 / b=1 L=16384 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan/block_causal",
+     "best_ms": 5.75177,
+     "chosen_impl": "hip/native/chunk_scan/block_causal"
+    }
+   ]
+  },
+  "ssd_chunk_scan_varlen": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      4,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 4 seqs x 2048 / 4 seqs T=8192 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan_varlen/per_seq_block",
+     "best_ms": 2.83716,
+     "chosen_impl": "hip/native/chunk_scan_varlen/per_seq_block"
+    },
+    {
+     "shape": [
+      8,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 8 seqs x 1024 / 8 seqs T=8192 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan_varlen/per_seq_block",
+     "best_ms": 2.84438,
+     "chosen_impl": "hip/native/chunk_scan_varlen/per_seq_block"
+    },
+    {
+     "shape": [
+      1,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 4096 / 1 seqs T=4096 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan_varlen/per_seq_block",
+     "best_ms": 1.40115,
+     "chosen_impl": "hip/native/chunk_scan_varlen/per_seq_block"
+    },
+    {
+     "shape": [
+      5,
+      128,
+      64,
+      128,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | prefill 5 ragged seqs / 5 seqs T=4677 chunk=128 nheads=128 G=8 P=64 N=128",
+     "best_impl": "hip/native/chunk_scan_varlen/per_seq_block",
+     "best_ms": 1.66105,
+     "chosen_impl": "hip/native/chunk_scan_varlen/per_seq_block"
+    }
+   ]
+  },
+  "ssd_update": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      128,
+      64,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | decode bs=1 ctx=1024 / b=1 nheads=128 P=64 N=128 G=8",
+     "best_impl": "hip/native/ssu/warp_channel",
+     "best_ms": 0.02696,
+     "chosen_impl": "hip/native/ssu/warp_channel",
+     "reference_ms": 0.14844,
+     "best_over_reference": 0.182
+    },
+    {
+     "shape": [
+      8,
+      128,
+      64,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | decode bs=8 ctx=1024 / b=8 nheads=128 P=64 N=128 G=8",
+     "best_impl": "hip/native/ssu/warp_channel",
+     "best_ms": 0.08228,
+     "chosen_impl": "hip/native/ssu/warp_channel",
+     "reference_ms": 0.94373,
+     "best_over_reference": 0.087
+    },
+    {
+     "shape": [
+      32,
+      128,
+      64,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | decode bs=32 ctx=1024 / b=32 nheads=128 P=64 N=128 G=8",
+     "best_impl": "hip/native/ssu/warp_channel",
+     "best_ms": 0.27336,
+     "chosen_impl": "hip/native/ssu/warp_channel"
+    },
+    {
+     "shape": [
+      64,
+      128,
+      64,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Nemotron-H-8B | decode bs=64 ctx=1024 / b=64 nheads=128 P=64 N=128 G=8",
+     "best_impl": "hip/native/ssu/warp_channel",
+     "best_ms": 0.53188,
+     "chosen_impl": "hip/native/ssu/warp_channel"
+    }
+   ]
+  },
+  "store_kv": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-25",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      2,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=1 ctx=1024 / T=1 Hkv=2 D=256 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00246,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00746,
+     "best_over_reference": 0.33
+    },
+    {
+     "shape": [
+      8,
+      2,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=8 ctx=1024 / T=8 Hkv=2 D=256 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00243,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00756,
+     "best_over_reference": 0.321
+    },
+    {
+     "shape": [
+      64,
+      2,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | decode bs=64 ctx=1024 / T=64 Hkv=2 D=256 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.0025,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00754,
+     "best_over_reference": 0.332
+    },
+    {
+     "shape": [
+      2048,
+      2,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 2048 / T=2048 Hkv=2 D=256 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.01808,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.05408,
+     "best_over_reference": 0.334
+    },
+    {
+     "shape": [
+      8192,
+      2,
+      256
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3.5-35B-A3B | prefill 8192 / T=8192 Hkv=2 D=256 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.06156,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.1028,
+     "best_over_reference": 0.599
+    },
+    {
+     "shape": [
+      1,
+      4,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=1 ctx=1024 / T=1 Hkv=4 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00236,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00719,
+     "best_over_reference": 0.328
+    },
+    {
+     "shape": [
+      8,
+      4,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=8 ctx=1024 / T=8 Hkv=4 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00236,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.0073,
+     "best_over_reference": 0.323
+    },
+    {
+     "shape": [
+      64,
+      4,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | decode bs=64 ctx=1024 / T=64 Hkv=4 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00245,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00735,
+     "best_over_reference": 0.333
+    },
+    {
+     "shape": [
+      2048,
+      4,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 2048 / T=2048 Hkv=4 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.018,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.05344,
+     "best_over_reference": 0.337
+    },
+    {
+     "shape": [
+      8192,
+      4,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Qwen3-30B-A3B | prefill 8192 / T=8192 Hkv=4 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.06156,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.10244,
+     "best_over_reference": 0.601
+    },
+    {
+     "shape": [
+      1,
+      8,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / T=1 Hkv=8 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00238,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00725,
+     "best_over_reference": 0.328
+    },
+    {
+     "shape": [
+      8,
+      8,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / T=8 Hkv=8 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00237,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00732,
+     "best_over_reference": 0.324
+    },
+    {
+     "shape": [
+      64,
+      8,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / T=64 Hkv=8 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00262,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00756,
+     "best_over_reference": 0.347
+    },
+    {
+     "shape": [
+      2048,
+      8,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / T=2048 Hkv=8 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.03124,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.0582,
+     "best_over_reference": 0.537
+    },
+    {
+     "shape": [
+      8192,
+      8,
+      128
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 8192 / T=8192 Hkv=8 D=128 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.11896,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.18642,
+     "best_over_reference": 0.638
+    },
+    {
+     "shape": [
+      1,
+      8,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / T=1 Hkv=8 D=64 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00238,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00724,
+     "best_over_reference": 0.329
+    },
+    {
+     "shape": [
+      8,
+      8,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / T=8 Hkv=8 D=64 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00237,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00733,
+     "best_over_reference": 0.323
+    },
+    {
+     "shape": [
+      64,
+      8,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / T=64 Hkv=8 D=64 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.00245,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.00737,
+     "best_over_reference": 0.332
+    },
+    {
+     "shape": [
+      2048,
+      8,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / T=2048 Hkv=8 D=64 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.018,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.05352,
+     "best_over_reference": 0.336
+    },
+    {
+     "shape": [
+      8192,
+      8,
+      64
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / T=8192 Hkv=8 D=64 bs=16",
+     "best_impl": "hip/native/store_cache_4d/gfx12",
+     "best_ms": 0.06148,
+     "chosen_impl": "hip/native/store_cache_4d/gfx12",
+     "reference_ms": 0.103,
+     "best_over_reference": 0.597
+    }
+   ]
+  },
+  "swiglu_oai": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      4,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=1 ctx=1024 / rows=4 inter=2880 limit=7",
+     "best_impl": "triton/triton/swiglu_oai/clamped",
+     "best_ms": 0.00328,
+     "chosen_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_ms": 0.00328,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.02338,
+     "best_over_reference": 0.14
+    },
+    {
+     "shape": [
+      32,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=8 ctx=1024 / rows=32 inter=2880 limit=7",
+     "best_impl": "triton/triton/swiglu_oai/clamped",
+     "best_ms": 0.00341,
+     "chosen_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_ms": 0.00341,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.0269,
+     "best_over_reference": 0.127
+    },
+    {
+     "shape": [
+      256,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | decode bs=64 ctx=1024 / rows=256 inter=2880 limit=7",
+     "best_impl": "triton/triton/swiglu_oai/clamped",
+     "best_ms": 0.0166,
+     "chosen_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_ms": 0.0166,
+     "triton_over_best": 1.0,
+     "reference_ms": 0.07516,
+     "best_over_reference": 0.221
+    },
+    {
+     "shape": [
+      8192,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 2048 / rows=8192 inter=2880 limit=7",
+     "best_impl": "triton/triton/swiglu_oai/clamped",
+     "best_ms": 0.27664,
+     "chosen_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_ms": 0.27664,
+     "triton_over_best": 1.0
+    },
+    {
+     "shape": [
+      32768,
+      2880
+     ],
+     "dtype": "bfloat16",
+     "quantization": "none",
+     "label": "gpt-oss-20B | prefill 8192 / rows=32768 inter=2880 limit=7",
+     "best_impl": "triton/triton/swiglu_oai/clamped",
+     "best_ms": 1.11251,
+     "chosen_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_impl": "triton/triton/swiglu_oai/clamped",
+     "triton_ms": 1.11251,
+     "triton_over_best": 1.0
+    }
+   ]
+  },
+  "w8a8_block_int8": {
+   "toolchain": {
+    "rocm": "7.14",
+    "torch": "2.14"
+   },
+   "measured": "2026-11-24",
+   "stat": "cold/graph per reason string; see source profile",
+   "rows": [
+    {
+     "shape": [
+      1,
+      6144,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / qkv M=1 N=6144 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.05388,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      1,
+      28672,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=1 ctx=1024 / mlp_up M=1 N=28672 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.22082,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      8,
+      6144,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / qkv M=8 N=6144 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.05624,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      8,
+      28672,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=8 ctx=1024 / mlp_up M=8 N=28672 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.22456,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      64,
+      6144,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / qkv M=64 N=6144 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.0876,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      64,
+      28672,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | decode bs=64 ctx=1024 / mlp_up M=64 N=28672 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.2909,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      6144,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / qkv M=2048 N=6144 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.59149,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      28672,
+      4096
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "Llama-3.1-8B | prefill 2048 / mlp_up M=2048 N=28672 K=4096",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 2.92965,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      1,
+      36864,
+      7168
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=1 ctx=1024 / mlp_up M=1 N=36864 K=7168",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.48578,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      8,
+      36864,
+      7168
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=8 ctx=1024 / mlp_up M=8 N=36864 K=7168",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.48888,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      64,
+      36864,
+      7168
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | decode bs=64 ctx=1024 / mlp_up M=64 N=36864 K=7168",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 0.541,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    },
+    {
+     "shape": [
+      2048,
+      36864,
+      7168
+     ],
+     "dtype": "int8",
+     "quantization": "none",
+     "label": "DeepSeek-V3 | prefill 2048 / mlp_up M=2048 N=36864 K=7168",
+     "best_impl": "hip/native/w8a8_int8/nolds_wmma",
+     "best_ms": 6.53242,
+     "chosen_impl": "hip/native/w8a8_int8/nolds_wmma"
+    }
+   ]
+  }
+ },
+ "skipped_tuning_tables": [
+  "conv3d",
+  "dense_gemv_fp8_g32",
+  "dense_prefill_gemm_w8a8",
+  "moe_decode_mxfp4_gptoss_dispatch"
+ ],
+ "caveat": "Timings are ms on the toolchain in each op's `toolchain` field (ROCm 7.14 / torch 2.14); on other ROCm versions treat as stale and re-measure the baseline."
+}

@@ -51,4 +51,24 @@ The tool generates 2 files:
 2. `<operator_name>_test.py` - Converted test file with baseline
 
 
+# AMD gfx1201 helper tools
+
+These two scripts belong to the AMD (gfx1201 / Radeon AI PRO R9700) support of `kernelgen-optimize`. They are **not** needed at skill run time and are not installed with the skill (the scripts the skill uses are in `kernelgen-mcp/scripts/`).
+
+## `extract_gfx1201_warmstart.py`
+
+Regenerates the measured warm-start table `kernelgen-mcp/references/gfx1201/warmstart/warmstart.json` (and `SUMMARY.md`) from the offline profiles of the `amd_radeon_kernels` repository (`profiles/gfx1201/*.json`).
+
+```bash
+python tools/extract_gfx1201_warmstart.py <path-to-amd_radeon_kernels>
+```
+
+## `kernelgen_mcp_client.py`
+
+Minimal example client for the KernelGen MCP service over Streamable HTTP (requires the `mcp` and `httpx` Python packages). It connects and prints the tools of the service with their input schemas (`generate_kernel`, `optimize_kernel`, ...); extend `with_session` to call a tool. The token is read **only** from the environment variable `KG_AUTH` (`"Bearer <token>"`); never put it in a file. It was used to check what `optimize_kernel` accepts for a platform (see `kernelgen-mcp/references/gfx1201/mcp-optimize-kernel-notes.md`).
+
+```bash
+export KG_AUTH="Bearer <token>"
+python tools/kernelgen_mcp_client.py
+```
 
