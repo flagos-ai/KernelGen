@@ -98,6 +98,16 @@ Information about frequently asked questions.
 [Learn more »](faqs/faqs)
 :::
 
+:::{grid-item-card} {octicon}`table;1.5em;sd-mr-1` Operator Map
+:link: web_user_guide/operator-map
+:link-type: doc
+
+Browse the support status of operators across all hardware platforms.
+
++++
+[Learn more »](web_user_guide/operator-map)
+:::
+
 ::::
 
 ---

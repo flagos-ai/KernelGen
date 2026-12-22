@@ -32,7 +32,7 @@ A: An error message such as `[MCP] Error activating server code` will appear on 
 
 **Q: Which chips does KernelGen Operator Development MCP Toolkit support?**
 
-A: It currently supports common mainstream chips, including NVIDIA, Huawei Ascend, Iluvatar CoreX, Hygon, Moore Threads, and MetaX.
+A: It currently supports the following testing devices: NVIDIA, Huawei Ascend, Hygon, Iluvatar, MetaX, Moore Threads, Mthreads, Sunrise, Tsingmicro, Kunlun, Enflame, and AMD.
 
 ---
 

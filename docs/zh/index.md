@@ -97,6 +97,16 @@
 [Learn more »](faqs/faqs)
 :::
 
+:::{grid-item-card} {octicon}`table;1.5em;sd-mr-1` 算子广场
+:link: web_user_guide/operator-map
+:link-type: doc
+
+浏览各硬件平台的算子支持状态。
+
++++
+[了解更多 »](web_user_guide/operator-map)
+:::
+
 ::::
 
 ---

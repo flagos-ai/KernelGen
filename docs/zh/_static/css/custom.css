@@ -1,0 +1,81 @@
+/* Custom CSS for KernelGen documentation */
+
+:root {
+  --flagos-bg: #ffffff;
+  --flagos-surface: #f7f7f7;
+  --flagos-surface-raised: #ffffff;
+  --flagos-border: rgba(14, 15, 17, 0.14);
+  --flagos-border-soft: rgba(14, 15, 17, 0.08);
+  --flagos-text: #0e0f11;
+  --flagos-muted: #646a73;
+  --flagos-primary: #3752da;
+  --flagos-primary-soft: rgba(55, 82, 218, 0.1);
+  --flagos-code-bg: #f5f6f8;
+  --flagos-radius: 8px;
+}
+
+html[data-theme="dark"] {
+  --flagos-bg: #101216;
+  --flagos-surface: #171a20;
+  --flagos-surface-raised: #13161b;
+  --flagos-border: rgba(255, 255, 255, 0.14);
+  --flagos-border-soft: rgba(255, 255, 255, 0.08);
+  --flagos-text: #eef1f6;
+  --flagos-muted: #a5adba;
+  --flagos-primary: #8ea0ff;
+  --flagos-primary-soft: rgba(142, 160, 255, 0.14);
+  --flagos-code-bg: #191d24;
+}
+
+/* ── Announcement banner: bilingual llms.txt notice ── */
+
+/* Override sphinx-book-theme announcement bar background */
+.bd-header-announcement {
+  background-color: var(--flagos-primary) !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .bd-header-announcement {
+  background-color: #2a3fa8 !important;
+  color: #eef1f6 !important;
+}
+
+/* Hide both spans by default; show the one matching the page language */
+.flagos-banner-en,
+.flagos-banner-zh {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+:lang(en) .flagos-banner-en { display: inline-flex; }
+:lang(zh) .flagos-banner-zh { display: inline-flex; }
+
+.flagos-llms-url {
+  font-size: 0.8rem;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  user-select: all;
+  word-break: break-all;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.flagos-copy-btn {
+  font-size: 0.75rem;
+  padding: 0.15em 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.flagos-copy-btn:hover { opacity: 1; }
+.flagos-copy-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

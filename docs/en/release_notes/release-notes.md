@@ -18,6 +18,12 @@
 
 This section includes the KernelGen release information.
 
+## V2.3.0
+
+- **Added features**
+  - Added Operator Map: browse the support status of operators across all hardware platforms on the Web platform.
+  - Extended hardware support from eight to eleven chips, adding Kunlun (昆仑芯), Enflame (燧原), and AMD.
+
 ## V2.2.0
 
 - **Added features**

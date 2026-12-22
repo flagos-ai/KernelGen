@@ -9,7 +9,7 @@
 project = 'KernelGen 中文文档'
 copyright = '2025-2026, FlagOS Community'
 author = 'FlagOS Community'
-release = '1.0'
+release = '2.3.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -43,7 +43,16 @@ extensions = [
     "sphinx_pyscript",
     "sphinx_tippy",
     "sphinx_togglebutton",
+    "sphinx_llm.txt",
 ]
+
+llms_txt_description = (
+    "KernelGen is an AI-powered automatic Triton kernel development platform "
+    "built on the FlagOS ecosystem. It provides a fully automated workflow for "
+    "operator (kernel) generation, optimization, testing, and deployment across "
+    "diverse hardware platforms."
+)
+llms_txt_build_parallel = True
 
 templates_path = ['_templates']
 exclude_patterns = []
@@ -131,7 +140,24 @@ html_theme_options = {
     # "repository_branch": "master",
     # "path_to_docs": "docs",
     "use_repository_button": True,
-    # "announcement": "<b>v3.0.0</b> is now out! See the Changelog for details",
+    "announcement": (
+        '<span class="flagos-banner-en">'
+        "This documentation is available for AI agents via llms.txt. "
+        "Give your agent: "
+        '<code class="flagos-llms-url" id="flagos-llms-en">'
+        "https://docs.flagos.io/projects/kernelgen/en/latest/llms.txt"
+        "</code>"
+        '<button class="flagos-copy-btn" aria-label="Copy URL">Copy</button>'
+        "</span>"
+        '<span class="flagos-banner-zh">'
+        "本文档已支持 AI 智能体读取（llms.txt）。"
+        "将以下地址告知你的智能体："
+        '<code class="flagos-llms-url" id="flagos-llms-zh">'
+        "https://docs.flagos.io/projects/kernelgen/zh_CN/latest/llms.txt"
+        "</code>"
+        '<button class="flagos-copy-btn" aria-label="复制链接">复制</button>'
+        "</span>"
+    ),
 }
 html_last_updated_fmt = ""
 # OpenGraph metadata
@@ -146,7 +172,7 @@ ogp_custom_meta_tags = [
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
-# html_css_files = ["local.css"]
+html_css_files = ["css/custom.css", "local.css"]
 html_js_files = ['custom.js']
 
 rediraffe_redirects = {

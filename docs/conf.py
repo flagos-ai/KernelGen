@@ -53,7 +53,16 @@ extensions = [
     "sphinxext.opengraph",
     "sphinx_tippy",
     "sphinx_togglebutton",
+    "sphinx_llm.txt",
 ]
+
+llms_txt_description = (
+    "KernelGen is an AI-powered automatic Triton kernel development platform "
+    "built on the FlagOS ecosystem. It provides a fully automated workflow for "
+    "operator (kernel) generation, optimization, testing, and deployment across "
+    "diverse hardware platforms."
+)
+llms_txt_build_parallel = True
 
 # Check and add actually installed extensions
 try:
@@ -104,7 +113,7 @@ html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "/")
 master_doc = "index"
 copyright = '2025-2026, FlagOS Community'
 author = 'FlagOS Community'
-release = '1.0.0'
+release = '2.3.0'
 # release = version
 exclude_patterns = ["_build", "shared", "_includes"]
 if docset == "zh":
@@ -172,9 +181,8 @@ gettext_compact = False
 
 html_theme = "sphinx_book_theme"
 html_static_path = ["_static", f"{docset}/_static"]
-# html_css_files = ["css/custom.css"]
-# Don't add sphinx_prompt_css.css for now, it might not exist
-# html_js_files = []
+html_css_files = ["css/custom.css"]
+html_js_files = ["js/custom.js"]
 
 # html_logo = "img/logo.svg"
 html_favicon = "img/favicon.svg"
@@ -223,6 +231,24 @@ html_theme_options = {
     "repository_url": "https://github.com/flagos-ai/KernelGen",
     "use_edit_page_button": True,
     "use_repository_button": True,
+    "announcement": (
+        '<span class="flagos-banner-en">'
+        "This documentation is available for AI agents via llms.txt. "
+        "Give your agent: "
+        '<code class="flagos-llms-url" id="flagos-llms-en">'
+        "https://docs.flagos.io/projects/kernelgen/en/latest/llms.txt"
+        "</code>"
+        '<button class="flagos-copy-btn" aria-label="Copy URL">Copy</button>'
+        "</span>"
+        '<span class="flagos-banner-zh">'
+        "本文档已支持 AI 智能体读取（llms.txt）。"
+        "将以下地址告知你的智能体："
+        '<code class="flagos-llms-url" id="flagos-llms-zh">'
+        "https://docs.flagos.io/projects/kernelgen/zh_CN/latest/llms.txt"
+        "</code>"
+        '<button class="flagos-copy-btn" aria-label="复制链接">复制</button>'
+        "</span>"
+    ),
 }
 
 # 如果有其他地方还用到 html_logo 或 html_favicon，建议删除或注释掉
