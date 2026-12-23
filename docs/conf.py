@@ -62,7 +62,8 @@ llms_txt_description = (
     "operator (kernel) generation, optimization, testing, and deployment across "
     "diverse hardware platforms."
 )
-llms_txt_build_parallel = True
+llms_txt_build_parallel = False  # avoid source-dir resolution conflict on RTD
+llms_txt_suffix_mode = "replace"  # generate page.md alongside page.html
 
 # Check and add actually installed extensions
 try:
@@ -97,6 +98,16 @@ multiproject_projects = {
 }
 
 docset = get_project(multiproject_projects)
+
+# sphinx-llm spawns a subprocess with "-b llms-markdown".
+# At that point srcdir is already docs/en/ (scoped by the parent build),
+# so multiproject must not append "en/" again (which would give docs/en/en/).
+# Detect the subprocess via sys.argv and override all project paths to ".".
+if "-b" in sys.argv:
+    _bidx = sys.argv.index("-b")
+    if _bidx + 1 < len(sys.argv) and sys.argv[_bidx + 1] == "llms-markdown":
+        for _p in multiproject_projects.values():
+            _p["path"] = "."
 
 ogp_site_name = "KernelGen Documentation"
 ogp_use_first_image = True
@@ -231,24 +242,6 @@ html_theme_options = {
     "repository_url": "https://github.com/flagos-ai/KernelGen",
     "use_edit_page_button": True,
     "use_repository_button": True,
-    "announcement": (
-        '<span class="flagos-banner-en">'
-        "This documentation is available for AI agents via llms.txt. "
-        "Give your agent: "
-        '<code class="flagos-llms-url" id="flagos-llms-en">'
-        "https://docs.flagos.io/projects/kernelgen/en/latest/llms.txt"
-        "</code>"
-        '<button class="flagos-copy-btn" aria-label="Copy URL">Copy</button>'
-        "</span>"
-        '<span class="flagos-banner-zh">'
-        "本文档已支持 AI 智能体读取（llms.txt）。"
-        "将以下地址告知你的智能体："
-        '<code class="flagos-llms-url" id="flagos-llms-zh">'
-        "https://docs.flagos.io/projects/kernelgen/zh_CN/latest/llms.txt"
-        "</code>"
-        '<button class="flagos-copy-btn" aria-label="复制链接">复制</button>'
-        "</span>"
-    ),
 }
 
 # 如果有其他地方还用到 html_logo 或 html_favicon，建议删除或注释掉

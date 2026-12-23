@@ -16,7 +16,7 @@
 
 # Supported hardware platforms
 
-KernelGen internally integrates support for the following eleven testing devices: Huawei Ascend, Hygon, Iluvatar, MetaX, Mthreads, Sunrise, Tsingmicro (清微智能), NVIDIA, Kunlun (昆仑芯), Enflame (燧原), and AMD.
+KernelGen internally integrates support for the following 11 testing devices: Huawei Ascend, Hygon, Iluvatar, MetaX, Mthreads, Sunrise, Tsingmicro, NVIDIA, Kunlun, Enflame, and AMD.
 
 - **Generating Kernels**:
   - If users do not select a testing device, NVIDIA is used by default.

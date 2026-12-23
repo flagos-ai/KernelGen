@@ -22,12 +22,12 @@ This section includes the KernelGen release information.
 
 - **Added features**
   - Added Operator Map: browse the support status of operators across all hardware platforms on the Web platform.
-  - Extended hardware support from eight to eleven chips, adding Kunlun (昆仑芯), Enflame (燧原), and AMD.
+  - Extended hardware support from 8 to 11 chips, adding Kunlun, Enflame, and AMD.
 
 ## V2.2.0
 
 - **Added features**
-  - Added support for the Tsingmicro AI accelerator platform, expanding the number of supported chips from seven to eight.
+  - Added support for the Tsingmicro AI accelerator platform, expanding the number of supported chips from 7 to 8.
 
 ## V2.1.0
 

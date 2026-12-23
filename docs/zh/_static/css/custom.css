@@ -79,3 +79,47 @@ html[data-theme="dark"] .bd-header-announcement {
 
 .flagos-copy-btn:hover { opacity: 1; }
 .flagos-copy-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ── Per-page Markdown action buttons (below h1) ── */
+.flagos-md-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 1.5rem;
+  font-size: 0.8rem;
+  color: var(--flagos-muted);
+}
+
+.flagos-md-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--flagos-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.flagos-md-btn:hover,
+.flagos-md-btn:focus-visible {
+  color: var(--flagos-primary);
+  text-decoration: none;
+}
+
+.flagos-md-btn:focus-visible {
+  outline: 2px solid var(--flagos-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.flagos-md-sep {
+  color: var(--flagos-muted);
+  opacity: 0.5;
+  user-select: none;
+}

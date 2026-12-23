@@ -14,40 +14,41 @@
  limitations under the License.
  -->
 
-# Operator Map
+# Operator Playground
 
-The Operator Map lets you browse the support status of operators across all hardware platforms supported by KernelGen. Use it to quickly check which operators are available on a given chip, or to find which chips support a specific operator.
+The Operator Playground lets you browse operator support across the hardware platforms supported by KernelGen. The page has two views:
 
-## Overview
+- **Libraries**: browse operators grouped by library (Torch, vLLM, SGLang, etc.). Click a library card to open its operator list, and use the chip filter to view per-vendor speedup data.
+- **All Operators**: a searchable table of all operators from the Flag-series libraries (FlagGems, FlagTensor, etc.), with combined filters for library, chip, category, label, and minimum speedup.
 
-![Operator Map overview](../assets/images/operator-map-overview-en.png)
+## Libraries
 
-The Operator Map page is divided into two main areas:
+![Operator Playground overview](../assets/images/operator-map-overview-en.png)
 
-- **Filter panel** (left): select one or more hardware platforms to narrow the view.
-- **Operator list** (right): displays operators with their support status for each selected platform.
+The chip filter row at the top of the page supports the following hardware platforms:
 
-## Filter by Hardware Platform
+- Hygon
+- Moore Threads
+- MetaX
+- Iluvatar
+- Cambricon
+- Kunlunxin
+- T-Head
+- Enflame
+- Huawei
+- NVIDIA
+- AMD
 
-![Hardware filter panel](../assets/images/operator-map-filter-en.png)
+Selecting a chip updates the library cards and summary statistics (total operators, qualified libraries, vendors, and average speedup) accordingly.
 
-Click any chip name in the filter panel to show only the operators for that platform. You can select multiple chips at once to compare support across platforms. The list of supported platforms includes: NVIDIA, Huawei Ascend, Hygon, Iluvatar, MetaX, Moore Threads, Sunrise, Tsingmicro, Kunlun, Enflame, and AMD.
+Click a library card to open its operator list:
 
-## Operator List and Status
+![Operator list within a library](../assets/images/operator-map-list-detail-en.png)
 
-![Operator list with status tags](../assets/images/operator-map-list-en.png)
+The list shows each operator's speedup and qualification status on the selected chips, with search by name and combined filters.
 
-Each row in the operator list shows:
+## All Operators
 
-- **Operator name**: the name of the operator as used in the FlagGems library.
-- **Status tags**: one tag per selected hardware platform, indicating the support level.
+![All Operators view](../assets/images/operator-map-allops-en.png)
 
-| Status | Meaning |
-|--------|---------|
-| Supported | The operator is fully supported on this platform. |
-| In Progress | Support is under active development. |
-| Not Supported | The operator is not currently supported on this platform. |
-
-## Search
-
-Use the search box at the top of the operator list to filter by operator name. The list updates as you type.
+Switch to **All Operators** in the top navigation bar to search and filter every operator in one table. Select a library from the **Library** dropdown (such as FlagGems) to load the corresponding operator data.

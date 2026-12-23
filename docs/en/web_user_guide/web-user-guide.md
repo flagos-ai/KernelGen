@@ -23,5 +23,4 @@ This section introduces how to use your semantic operator definitions to generat
 
 generate-triton-kernels-through-your-operator-definitions
 view-genertion-results-and-select-optimal-triton-kernel
-operator-map
 ```
