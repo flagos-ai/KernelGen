@@ -18,77 +18,59 @@
 
 ## Accessing Operator Playground
 
-Operator Playground is accessible directly from the [FlagOS homepage](https://flagos.io/) — no account or login is required.
+Operator Playground is accessible directly at <https://flagos-operator-plaza.space.mcode.cn/> — no account or login is required.
 
-Navigate there through the top menu bar:
+You can also reach it from the [FlagOS homepage](https://flagos.io/) via the top navigation:
 
-**Tools & Platform** → **Platform Services** → **Operator Playground** (算子广场)
+**工具** → **算子广场**
 
-The page opens immediately with the full operator browser. The KernelGen account login described in earlier versions of this guide is no longer required to access Operator Playground.
+## Landing Page
 
----
+The landing page shows a 3D chip performance visualization with per-vendor speedup statistics, a summary stats bar, and a **查看算子库 →** button.
 
-The Operator Playground lets you browse operator support across the hardware platforms supported by KernelGen. The page has two views, selectable from the top tab bar:
+![Operator Playground landing page](../assets/images/operator-map-overview-en.png)
 
-- **Operator Library Overview**: browse operators grouped by library (Torch, vLLM, SGLang, etc.). Click a library card to open its operator list, and use the chip filter to view per-vendor speedup data.
-- **All Operators**: a searchable table of all operators from the Flag-series libraries (FlagGems, FlagTensor, FlagAudio, FlagSparse, FlagDNN, FlagBLAS, FlagFFT), with combined filters for library, chip, label, category, and minimum speedup.
+The chip vendor cards show average speedup and operator counts across all qualified operators. The stats bar summarizes the platform-wide numbers:
 
-The global summary bar shows totals across all data: **1,899** operators qualified on 5 or more chips (≥ 0.8×), and **11** vendors covered.
+| Metric | Value |
+|--------|-------|
+| Open-source operators | 2,600+ |
+| Chip vendors | 20+ |
+| Public operator implementation reuse | >75% |
+| Operators that outperform native SDK | >80% |
+| Operator test cases | >150,000 |
+| Weekly operator library downloads | >80,000 |
 
-## Operator Library Overview
+Click **查看算子库 →** to open the library browser.
 
-![Operator Playground overview](../assets/images/operator-map-overview-en.png)
+## Library Browser
 
-The chip filter row supports the following hardware platforms:
+The library browser shows all 15 operator libraries as cards. A category filter bar at the top lets you narrow the view:
 
-- All chips
-- Hygon
-- Moore Threads
-- MetaX
-- Iluvatar
-- Cambricon
-- Kunlunxin
-- T-Head
-- Enflame
-- Huawei
-- NVIDIA
-- AMD
+| Tab | Libraries |
+|-----|-----------|
+| 全部 (15) | All libraries |
+| 基础算子 (6) | FlagGems, FlagSparse, FlagBLAS, FlagTensor, FlagFFT, FlagRand |
+| 训练与推理 (5) | FlagDNN, FlagAttention, FlagTrain, FlagQuant, FlagMoE |
+| 引擎适配 (2) | FlagGems-vllm, FlagGems-sglang |
+| 领域专用 (2) | FlagAudio, FlagCV |
 
-Selecting a chip updates the library cards and summary statistics (total operators, overall average speedup) accordingly. The libraries currently available are:
+![Library browser — all libraries](../assets/images/operator-map-list-en.png)
 
-| Library | Operators | Avg speedup (All chips) |
-|---------|-----------|------------------------|
-| Torch | 1,772 | 2.01× |
-| vLLM | 133 | 1.88× |
-| SGLang | 206 | 9.89× |
-| TensorFlow | 35 | 1.62× |
-| Megatron | 34 | 3.58× |
-| OpenCV | — | Coming soon |
-| DeepSpeed | — | Coming soon |
-| TE | — | Coming soon |
+Each card shows the library name, the reference implementation it benchmarks against (对标), and five metrics: operator count (算子数), average speedup (平均加速比), median speedup (中位加速比), operators above 1.00× (超过 1.00× 算子), and total downloads (下载量). The **进入仓库 ↗** link in the top-right corner opens the library's source repository.
 
-Click a library card to open its operator list:
+Click a category tab to filter the grid:
 
-![Operator list within a library](../assets/images/operator-map-list-detail-en.png)
+![Library browser — Training & Inference filter](../assets/images/operator-map-filter-en.png)
 
-The library detail view shows the library name, active library and chip filter tags, and three summary numbers: operators, avg speedup, and vendors qualified. The table columns are **Operator**, **Library**, **Category**, **Label**, chip speedup columns, and **Implementation** (View code ↗).
+## Library Detail
 
-## All Operators
+Click a library card to open its detail page.
 
-![All Operators view](../assets/images/operator-map-allops-en.png)
+![FlagGems library detail](../assets/images/operator-map-list-detail-en.png)
 
-Switch to **All Operators** in the top tab bar to search and filter every operator in one table. The filter row provides:
+The detail page shows:
 
-- **Operator Library** dropdown — select a library (FlagGems, FlagTensor, FlagAudio, FlagSparse, FlagDNN, FlagBLAS, FlagFFT) or leave at "All libraries"
-- **Chip** dropdown — filter by hardware vendor
-- **Label** field — filter by label tag
-- **Category** field — filter by operator category
-- **Search operator name…** — real-time name search
-
-![Operator Library dropdown options](../assets/images/operator-map-allops-dropdown-en.png)
-
-You can combine any of these filters. The result count shown as "Filtered N / 2,488 operators in total" updates live.
-
-![Searching operators by name](../assets/images/operator-map-search-en.png)
-
-Each row in the results table shows the operator name, its library, category, label tags, per-chip speedup values (green for ≥ 1.0×, flagged with ⚠ for below threshold), and a **View code ↗** link to the implementation.
+- **Library header** — name, category badge, description, and six summary metrics: operator count, average speedup, median speedup, operators above 1.00×, downloads, and chip coverage (e.g. 11 / 11 for FlagGems).
+- **Chip grid** — one card per supported chip with its average speedup and operator count. Cards are sortable by speedup (high→low or low→high) or by operator count. Click a chip card to open the per-chip operator table for that library.
+- **Preview panel** (right sidebar) — shows representative operator benchmarks for the highlighted chip.
