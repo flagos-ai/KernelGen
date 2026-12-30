@@ -28,17 +28,20 @@ The page opens immediately with the full operator browser. The KernelGen account
 
 ---
 
-The Operator Playground lets you browse operator support across the hardware platforms supported by KernelGen. The page has two views:
+The Operator Playground lets you browse operator support across the hardware platforms supported by KernelGen. The page has two views, selectable from the top tab bar:
 
-- **Libraries**: browse operators grouped by library (Torch, vLLM, SGLang, etc.). Click a library card to open its operator list, and use the chip filter to view per-vendor speedup data.
-- **All Operators**: a searchable table of all operators from the Flag-series libraries (FlagGems, FlagTensor, etc.), with combined filters for library, chip, category, label, and minimum speedup.
+- **Operator Library Overview**: browse operators grouped by library (Torch, vLLM, SGLang, etc.). Click a library card to open its operator list, and use the chip filter to view per-vendor speedup data.
+- **All Operators**: a searchable table of all operators from the Flag-series libraries (FlagGems, FlagTensor, FlagAudio, FlagSparse, FlagDNN, FlagBLAS, FlagFFT), with combined filters for library, chip, label, category, and minimum speedup.
 
-## Libraries
+The global summary bar shows totals across all data: **1,899** operators qualified on 5 or more chips (≥ 0.8×), and **11** vendors covered.
+
+## Operator Library Overview
 
 ![Operator Playground overview](../assets/images/operator-map-overview-en.png)
 
-The chip filter row at the top of the page supports the following hardware platforms:
+The chip filter row supports the following hardware platforms:
 
+- All chips
 - Hygon
 - Moore Threads
 - MetaX
@@ -51,16 +54,41 @@ The chip filter row at the top of the page supports the following hardware platf
 - NVIDIA
 - AMD
 
-Selecting a chip updates the library cards and summary statistics (total operators, qualified libraries, vendors, and average speedup) accordingly.
+Selecting a chip updates the library cards and summary statistics (total operators, overall average speedup) accordingly. The libraries currently available are:
+
+| Library | Operators | Avg speedup (All chips) |
+|---------|-----------|------------------------|
+| Torch | 1,772 | 2.01× |
+| vLLM | 133 | 1.88× |
+| SGLang | 206 | 9.89× |
+| TensorFlow | 35 | 1.62× |
+| Megatron | 34 | 3.58× |
+| OpenCV | — | Coming soon |
+| DeepSpeed | — | Coming soon |
+| TE | — | Coming soon |
 
 Click a library card to open its operator list:
 
 ![Operator list within a library](../assets/images/operator-map-list-detail-en.png)
 
-The list shows each operator's speedup and qualification status on the selected chips, with search by name and combined filters.
+The library detail view shows the library name, active library and chip filter tags, and three summary numbers: operators, avg speedup, and vendors qualified. The table columns are **Operator**, **Library**, **Category**, **Label**, chip speedup columns, and **Implementation** (View code ↗).
 
 ## All Operators
 
 ![All Operators view](../assets/images/operator-map-allops-en.png)
 
-Switch to **All Operators** in the top navigation bar to search and filter every operator in one table. Select a library from the **Library** dropdown (such as FlagGems) to load the corresponding operator data.
+Switch to **All Operators** in the top tab bar to search and filter every operator in one table. The filter row provides:
+
+- **Operator Library** dropdown — select a library (FlagGems, FlagTensor, FlagAudio, FlagSparse, FlagDNN, FlagBLAS, FlagFFT) or leave at "All libraries"
+- **Chip** dropdown — filter by hardware vendor
+- **Label** field — filter by label tag
+- **Category** field — filter by operator category
+- **Search operator name…** — real-time name search
+
+![Operator Library dropdown options](../assets/images/operator-map-allops-dropdown-en.png)
+
+You can combine any of these filters. The result count shown as "Filtered N / 2,488 operators in total" updates live.
+
+![Searching operators by name](../assets/images/operator-map-search-en.png)
+
+Each row in the results table shows the operator name, its library, category, label tags, per-chip speedup values (green for ≥ 1.0×, flagged with ⚠ for below threshold), and a **View code ↗** link to the implementation.
