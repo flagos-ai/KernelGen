@@ -16,6 +16,18 @@
 
 # Operator Playground
 
+## Accessing Operator Playground
+
+Operator Playground is accessible directly from the [FlagOS homepage](https://flagos.io/) — no account or login is required.
+
+Navigate there through the top menu bar:
+
+**Tools & Platform** → **Platform Services** → **Operator Playground** (算子广场)
+
+The page opens immediately with the full operator browser. The KernelGen account login described in earlier versions of this guide is no longer required to access Operator Playground.
+
+---
+
 The Operator Playground lets you browse operator support across the hardware platforms supported by KernelGen. The page has two views:
 
 - **Libraries**: browse operators grouped by library (Torch, vLLM, SGLang, etc.). Click a library card to open its operator list, and use the chip filter to view per-vendor speedup data.
