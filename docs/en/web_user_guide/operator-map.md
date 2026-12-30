@@ -18,15 +18,15 @@
 
 ## Accessing Operator Playground
 
-Operator Playground is accessible directly at <https://flagos-operator-plaza.space.mcode.cn/> — no account or login is required.
+Open the [FlagOS homepage](https://flagos.io/) and navigate via the top menu:
 
-You can also reach it from the [FlagOS homepage](https://flagos.io/) via the top navigation:
+**Tools & Platform** → **Platform Services** → **Operator Playground**
 
-**工具** → **算子广场**
+No account or login is required.
 
 ## Landing Page
 
-The landing page shows a 3D chip performance visualization with per-vendor speedup statistics, a summary stats bar, and a **查看算子库 →** button.
+The landing page shows a 3D chip performance visualization with per-vendor speedup statistics, a summary stats bar, and a **View Operator Library →** button.
 
 ![Operator Playground landing page](../assets/images/operator-map-overview-en.png)
 
@@ -41,7 +41,7 @@ The chip vendor cards show average speedup and operator counts across all qualif
 | Operator test cases | >150,000 |
 | Weekly operator library downloads | >80,000 |
 
-Click **查看算子库 →** to open the library browser.
+Click **View Operator Library →** to open the library browser.
 
 ## Library Browser
 
@@ -57,7 +57,7 @@ The library browser shows all 15 operator libraries as cards. A category filter 
 
 ![Library browser — all libraries](../assets/images/operator-map-list-en.png)
 
-Each card shows the library name, the reference implementation it benchmarks against (对标), and five metrics: operator count (算子数), average speedup (平均加速比), median speedup (中位加速比), operators above 1.00× (超过 1.00× 算子), and total downloads (下载量). The **进入仓库 ↗** link in the top-right corner opens the library's source repository.
+Each card shows the library name, the reference implementation it benchmarks against, and five metrics: operator count, average speedup, median speedup, operators above 1.00×, and total downloads. The **View Repository ↗** link in the top-right corner opens the library's source repository.
 
 Click a category tab to filter the grid:
 
