@@ -53,7 +53,17 @@ extensions = [
     "sphinxext.opengraph",
     "sphinx_tippy",
     "sphinx_togglebutton",
+    "sphinx_llm.txt",
 ]
+
+llms_txt_description = (
+    "KernelGen is an AI-powered automatic Triton kernel development platform "
+    "built on the FlagOS ecosystem. It provides a fully automated workflow for "
+    "operator (kernel) generation, optimization, testing, and deployment across "
+    "diverse hardware platforms."
+)
+llms_txt_build_parallel = False  # avoid source-dir resolution conflict on RTD
+llms_txt_suffix_mode = "replace"  # generate page.md alongside page.html
 
 # Check and add actually installed extensions
 try:
@@ -89,6 +99,16 @@ multiproject_projects = {
 
 docset = get_project(multiproject_projects)
 
+# sphinx-llm spawns a subprocess with "-b llms-markdown".
+# At that point srcdir is already docs/en/ (scoped by the parent build),
+# so multiproject must not append "en/" again (which would give docs/en/en/).
+# Detect the subprocess via sys.argv and override all project paths to ".".
+if "-b" in sys.argv:
+    _bidx = sys.argv.index("-b")
+    if _bidx + 1 < len(sys.argv) and sys.argv[_bidx + 1] == "llms-markdown":
+        for _p in multiproject_projects.values():
+            _p["path"] = "."
+
 ogp_site_name = "KernelGen Documentation"
 ogp_use_first_image = True
 ogp_image = "https://docs.readthedocs.io/en/latest/_static/img/logo-opengraph.png"
@@ -104,7 +124,7 @@ html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "/")
 master_doc = "index"
 copyright = '2025-2026, FlagOS Community'
 author = 'FlagOS Community'
-release = '1.0.0'
+release = '2.3.0'
 # release = version
 exclude_patterns = ["_build", "shared", "_includes"]
 if docset == "zh":
@@ -172,9 +192,8 @@ gettext_compact = False
 
 html_theme = "sphinx_book_theme"
 html_static_path = ["_static", f"{docset}/_static"]
-# html_css_files = ["css/custom.css"]
-# Don't add sphinx_prompt_css.css for now, it might not exist
-# html_js_files = []
+html_css_files = ["css/custom.css"]
+html_js_files = ["js/custom.js"]
 
 # html_logo = "img/logo.svg"
 html_favicon = "img/favicon.svg"

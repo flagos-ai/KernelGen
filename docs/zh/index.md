@@ -24,6 +24,15 @@
 快速入门
 ```
 
+```{tip}
+**在 AI 编程助手中使用 KernelGen 文档**
+
+本文档支持 [llms.txt](https://llmstxt.org) 标准，可被 AI 工具直接读取。
+将以下地址添加到 Cursor、Claude、Copilot 或任何支持文档 URL 的工具中：
+
+`https://docs.flagos.io/projects/kernelgen/zh_CN/latest/llms.txt`
+```
+
 ::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
@@ -97,6 +106,16 @@
 [Learn more »](faqs/faqs)
 :::
 
+:::{grid-item-card} {octicon}`table;1.5em;sd-mr-1` 算子广场
+:link: web_user_guide/operator-map
+:link-type: doc
+
+浏览各硬件平台的算子支持状态。
+
++++
+[了解更多 »](web_user_guide/operator-map)
+:::
+
 ::::
 
 ---
@@ -128,6 +147,14 @@ skills_user_guide/skills-user-guide.md
 
 web_use_case/web-use-case-pr.md
 skills_use_case/skills-use-case.md
+```
+
+```{toctree}
+:caption: 🗺️ 算子广场
+:maxdepth: 1
+:hidden:
+
+web_user_guide/operator-map.md
 ```
 
 ```{toctree}

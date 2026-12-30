@@ -24,6 +24,15 @@
 Getting Started
 ```
 
+```{tip}
+**Using KernelGen docs with AI coding assistants**
+
+This documentation supports [llms.txt](https://llmstxt.org), a standard for making docs readable by AI tools.
+Add the URL below to Cursor, Claude, Copilot, or any tool that accepts a documentation URL:
+
+`https://docs.flagos.io/projects/kernelgen/en/latest/llms.txt`
+```
+
 ::::{grid} 1 2 2 3
 :gutter: 1 1 1 2
 
@@ -98,6 +107,16 @@ Information about frequently asked questions.
 [Learn more »](faqs/faqs)
 :::
 
+:::{grid-item-card} {octicon}`table;1.5em;sd-mr-1` Operator Map
+:link: web_user_guide/operator-map
+:link-type: doc
+
+Browse the support status of operators across all hardware platforms.
+
++++
+[Learn more »](web_user_guide/operator-map)
+:::
+
 ::::
 
 ---
@@ -129,6 +148,14 @@ skills_user_guide/skills-user-guide.md
 
 web_use_case/web-use-case-pr.md
 skills_use_case/skills-use-case.md
+```
+
+```{toctree}
+:caption: 🗺️ Operator Map
+:maxdepth: 1
+:hidden:
+
+web_user_guide/operator-map.md
 ```
 
 ```{toctree}
